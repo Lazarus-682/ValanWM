@@ -1,0 +1,681 @@
+'\" t
+.\"     Title: valanwm-menu
+.\"    Author: Jim Ramsay <i.am@jimramsay.com>
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 08 February 2015
+.\"    Manual: ValanWM Manual
+.\"    Source: fluxbox-menu.txt
+.\"  Language: English
+.\"
+.TH "VALANWM\-MENU" "5" "December 2026" "ValanWM 17.0~alpha1.5" "ValanWM Manual"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+valanwm-menu \- valanwm(1) menu syntax
+.SH "SYNOPSIS"
+.sp
+@pkgdatadir@/menu
+.sp
+~/\&.valanwm/menu
+.sp
+~/\&.valanwm/windowmenu
+.SH "SYNTAX"
+.sp
+Variable parameters are shown in emphasis: \fIargument\fR
+.sp
+All other characters shown are required verbatim\&. Whitespace is only required to delimit words, but it is fine to add more whitespace\&.
+.SH "DESCRIPTION"
+ValanWM provides configurable root menus
+and window menus.
+.PP
+The root menu normally opens when the user
+right-clicks the desktop.
+It provides access to applications, workspaces,
+configuration options and styles.
+The default menu includes an automatically
+generated XDG application submenu.
+.PP
+The default user root menu is
+.B ~/.\&valanwm/menu
+and the system-wide menu is
+.B @pkgdatadir@/menu .
+.PP
+The window menu provides actions for individual
+windows and window groups.
+With the default key bindings, it can be opened
+by right-clicking an expanded external tab
+or pressing Alt+Space.
+.PP
+The default user window menu is
+.B ~/.\&valanwm/windowmenu
+and the distributed window menu is
+.B @pkgdatadir@/windowmenu .
+.PP
+Menu bindings can be customized in the keys file.
+The root menu syntax is also used by the
+CustomMenu command.
+See
+.BR valanwm-keys (5).
+.PP
+See RESOURCES for configuration file locations.
+.SH "MENU RELOADING"
+ValanWM checks registered menu file timestamps
+when displaying menus through its menu commands.
+If a recorded status-change timestamp differs,
+the corresponding menu is rebuilt.
+.PP
+This mechanism does not require continuous
+background polling.
+Included menu files and registered style and
+wallpaper directories can also trigger reloading.
+.PP
+If the configured root or window menu produces
+no menu entries, ValanWM uses its built-in
+fallback menu.
+.PP
+Use Reconfigure to explicitly reload configuration
+and rebuild menus when necessary.
+.SH "ROOT MENU"
+.sp
+The root menu must begin with a \fB[begin]\fR tag and end with an \fB[end]\fR tag, and every tag must be on its own line\&.
+.PP
+There are up to four fields in a menu line\&. They are of the form
+.RS 4
+[\fItag\fR] (\fIlabel\fR) {\fIcommand\fR} <\*(Aqicon\*(Aq>
+.RE
+.sp
+The <\*(Aqicon\*(Aq> field is always optional when shown below\&. If specified, the \fIicon\fR will be scaled down and displayed in the menu alongside the text label of the item\&. It must be in \&.xpm or \&.png format\&.
+.sp
+Any line that starts with a \fI#\fR or \fI!\fR is considered a comment and ignored by valanwm\&. Also, in the label/command/filename fields you can escape any character\&. Using \fI\e\e\fR inserts a literal back\-slash into the label/command/filename field\&.
+.sp
+You may enter labels, commands, and icons using characters from any \fBiconv(1)\fR language/locale by specifying the encoding used via the \fB[encoding]\fR tag, detailed below\&.
+.SS "Structural Tags"
+.PP
+\fB[begin]\fR (\fItitle\fR)
+.RS 4
+This tells valanwm to start parsing the menu file\&. This tag is required for valanwm to read your menu file\&. If it cannot find it, the system default menu is used in its place\&. The
+\fItitle\fR
+appears at the top of the menu\&. And
+\fB[end]\fR
+tag is required to end the menu\&.
+.RE
+.PP
+\fB[submenu]\fR (\fIlabel\fR) {\fItitle\fR} <\*(Aqicon\*(Aq>
+.RS 4
+This tells valanwm to create and parse a new menu, which is inserted as a submenu into the parent menu\&. These menus are parsed recursively, so there is no limit to the number of levels or nested submenus you can have\&. The
+\fIlabel\fR
+is the text that will appear in the parent menu, and the
+\fItitle\fR
+is shown at the top of the submenu\&. If omitted, the
+\fItitle\fR
+will be the same as the
+\fIlabel\fR\&. An
+\fB[end]\fR
+tag is required to end the submenu\&.
+.RE
+.PP
+\fB[end]\fR
+.RS 4
+This tells valanwm that it is at the end of a menu\&. This can either be a
+\fB[submenu]\fR
+or the
+\fB[begin]\fR
+tag of the main root menu\&. There must be at least one of these tags in your menu to correspond to the required
+\fB[begin]\fR
+tag, and one for each
+\fB[submenu]\fR\&.
+.RE
+.PP
+\fB[encoding]\fR {\fIencoding\fR}
+.RS 4
+This begins an
+\fB[encoding]\fR
+section and specifies the string encoding of all strings until the matching
+\fB[endencoding]\fR
+tag\&. For a list of available encodings on your system, run
+\fBiconv \-l\fR\&.
+.RE
+.PP
+\fB[endencoding]\fR
+.RS 4
+This ends an
+\fB[encoding]\fR
+section\&.
+.RE
+.PP
+\fB[include]\fR (\fIpath\fR)
+.RS 4
+Insert the contents of another menu file
+directly into the current menu.
+The path may begin with ~/ to refer to
+the user's home directory.
+.PP
+If the path refers to a directory, regular
+files are included in filename order.
+Hidden files and backup files ending in
+a tilde are excluded.
+.PP
+Included files do not require an enclosing
+begin tag.
+Nested includes are supported, but recursion
+is limited to prevent inclusion loops.
+.RE
+.PP
+\fB[separator]\fR
+.RS 4
+This will create a nice separation line\&. Useful for splitting up sections in a \(lqpretty\(rq way\&. The optional
+\fIcomment\fR
+is not displayed, but can be useful for internal documentation or script parsing of menu files\&.
+.RE
+.PP
+\fB[nop]\fR (\fIlabel\fR) <\*(Aqicon\*(Aq>
+.RS 4
+Insert a non\-operational item into the current menu\&. This is much like
+\fB[separator]\fR, but instead of a line, it inserts a
+\fIlabel\fR\&. This can be used to help format the menu into blocks or sections if so desired\&. The
+\fIlabel\fR
+is optional, and if omitted a blank item will be inserted\&.
+.RE
+.SS "Applications"
+.PP
+\fB[exec]\fR (\fIlabel\fR) {\fIcommand\&...\fR} <\*(Aqicon\*(Aq>
+.RS 4
+Inserts a command item into the menu\&. When you select the menu item from the menu, valanwm runs
+\fIcommand\&...\fR
+in your
+\fB$SHELL\fR
+(or /bin/sh if $SHELL is not set)\&. You can use this to launch applications, run shell scripts, etc\&. Since all arguments are passed verbatim to the shell, you can use environment variables, pipes, or anything else the shell can do\&. Note that processes only see environment variables that were set before valanwm started (such as in ~/\&.valanwm/startup)\&.
+.RE
+.PP
+\fB[applications]\fR [(\fIlabel\fR)]
+.RS 4
+Insert the ValanWM XDG application submenu.
+Installed desktop applications are discovered
+through the GIO application information API.
+Applications marked as hidden from menus
+are excluded.
+.PP
+Applications are organized into categories:
+Graphics, Internet, Office, Sound & Video,
+Games, System, Development, Education & Science,
+Accessories and Other.
+Empty categories are omitted.
+Application names are sorted using locale-aware
+string comparison.
+.PP
+If no label is supplied, the localized default
+application menu label is used.
+.PP
+Examples:
+.PP
+.nf
+[applications]
+[applications] (All applications)
+.fi
+.PP
+Applications are launched using GIO rather than
+the shell command mechanism of the exec tag.
+.RE
+.PP
+\fB[macrocmd]\fR (\fIlabel\fR) {{\fIcommand1\fR} {\fIcommand2\fR}}
+.RS 4
+Execute multiple ValanWM commands in sequence.
+Each individual command must be enclosed
+in braces within the command field.
+.PP
+Example:
+.PP
+.nf
+[macrocmd] (Arrange and reload) {{ArrangeWindows} {ReloadStyle}}
+.fi
+.PP
+See
+.BR valanwm-keys (5)
+for MacroCmd syntax.
+.RE
+.PP
+\fB[icons]\fR [(\fIlabel\fR)]
+.RS 4
+Insert a submenu for minimized windows.
+If no label is supplied, the localized default
+label is used.
+This is separate from the ValanWM honeycomb.
+.RE
+.SS "ValanWM Functions"
+.PP
+\fB[config]\fR (\fIlabel\fR) <\*(Aqicon\*(Aq>
+.RS 4
+Inserts a valanwm native submenu item, containing numerous configuration options concerning window placement, focus style, window moving style, etc\&. See
+\fBConfiguration Menu\fR
+in
+\fBvalanwm(1)\fR
+for details\&.
+.RE
+.PP
+\fB[reconfig]\fR (\fIlabel\fR) <\*(Aqicon\*(Aq>
+.RS 4
+When selected this item re\-reads the current style and menu files and applies any changes\&. This is useful for creating a new style or theme, as you don\(cqt have to constantly restart valanwm every time you save your style\&. However, valanwm automatically rereads the menu whenever it changes\&.
+.RE
+.PP
+\fB[restart]\fR (\fIlabel\fR) {\fIcommand\fR} <\*(Aqicon\*(Aq>
+.RS 4
+This tells valanwm to restart\&. If
+\fIcommand\fR
+is supplied, it shuts down and runs the command (which is commonly the name of another window manager)\&. If
+\fIcommand\fR
+is omitted, valanwm restarts itself\&.
+.RE
+.PP
+\fB[exit]\fR (\fIlabel\fR) <\*(Aqicon\*(Aq>
+.RS 4
+Inserts an item that shuts down and exits valanwm\&. Any open windows are reparented to the root window before valanwm exits\&.
+.RE
+.PP
+\fB[style]\fR (\fIlabel\fR) {\fIfilename\fR} <\*(Aqicon\*(Aq>
+.RS 4
+This tells valanwm to insert an item that, when selected, reads style file named filename and apply the new textures, colors and fonts to the current running session\&.
+.RE
+.PP
+\fB[stylesdir]\fR (\fIdirectory\fR)
+.br
+\fB[stylesmenu]\fR (\fIlabel\fR) {\fIdirectory\fR}
+.RS 4
+Insert style entries directly into the current menu.
+Entries are sorted by filename.
+Regular files are included unless their names
+begin with a dot or end with a tilde.
+Directories containing theme.cfg or style.cfg
+are also included.
+.PP
+Selecting an entry applies the corresponding style.
+Neither tag creates a separate submenu.
+To create a style submenu, use:
+.PP
+.nf
+[submenu] (Styles)
+  [stylesdir] (@pkgdatadir@/styles)
+  [stylesdir] (~/.\&valanwm/styles)
+[end]
+.fi
+.RE
+.PP
+\fB[themesdir]\fR (\fIdirectory\fR)
+.br
+\fB[themesmenu]\fR (\fIlabel\fR) {\fIdirectory\fR}
+.RS 4
+Aliases for stylesdir and stylesmenu respectively.
+.RE
+.PP
+\fB[wallpapers]\fR (\fIdirectory\fR) [{\fIcommand\fR}]
+.RS 4
+Insert entries for regular files in the specified
+directory, sorted by filename.
+Hidden files and backup files ending in a tilde
+are excluded.
+Files are not checked for valid image formats
+when the menu is constructed.
+.PP
+The default command is valansetbg.
+The selected filename is passed as a separate
+argument without invoking a shell.
+.PP
+An alternative command may be supplied.
+In this case, the filename is shell-quoted
+and appended to the command.
+The menu remains open after selection.
+.RE
+.PP
+\fB[wallpapermenu]\fR / \fB[rootcommands]\fR
+.RS 4
+Aliases for wallpapers, with the same arguments.
+.RE
+.PP
+\fB[workspaces]\fR (\fIlabel\fR) <\*(Aqicon\*(Aq>
+.RS 4
+This tells valanwm to insert a link to the workspaces menu directly into your menu\&. See
+\fBWorkspace Menu\fR
+in
+\fBvalanwm(1)\fR
+for details\&.
+.RE
+.PP
+\fB[\fR\fIcommand\fR\fB]\fR (\fIlabel\fR) <\*(Aqicon\*(Aq>
+.RS 4
+In addition to the commands above, any legal keys file
+\fIcommand\fR
+may be used as a menu item\&. See
+\fBvalanwm\-keys(5)\fR
+for more information\&.
+.RE
+.SH "WINDOW MENU"
+The window menu uses the same basic syntax
+as the root menu, including begin and end tags.
+.PP
+Window-specific entries provide actions for
+the selected window or window group.
+Most of these entries accept an optional
+custom label and icon.
+If no label is supplied, the localized
+default label is normally used.
+.PP
+The following window-specific tags are available:
+.PP
+\fB[shade]\fR
+.RS 4
+Provides a menu item to shade or unshade (or, roll\-up) the window\&.
+.RE
+.PP
+\fB[stick]\fR
+.RS 4
+Provides a menu item to stick or unstick the window\&. Stuck windows are displayed on all workspaces\&.
+.RE
+.PP
+\fB[maximize]\fR
+.RS 4
+Provides a menu item to maximize or unmaximize the window\&. The button with which you click alters the behaviour of this item as follows:
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+Button 1 (Un)Maximize as normal\&.
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+Button 2 (Un)Maximize window vertically\&.
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+Button 3 (Un)Maximize window horizontally\&.
+.RE
+.RE
+.PP
+\fB[iconify]\fR
+.RS 4
+Provides a menu item to iconify (or, minimize) the window\&.
+.RE
+.PP
+\fB[close]\fR
+.RS 4
+Closes the window gracefully\&.
+.RE
+.PP
+\fB[kill]\fR / \fB[killwindow]\fR
+.RS 4
+Forcibly disconnects the X client, like
+\fBxkill(1)\fR\&.
+.RE
+.PP
+\fB[raise]\fR
+.RS 4
+Raise the window to the top of the stack within its layer\&.
+.RE
+.PP
+\fB[lower]\fR
+.RS 4
+Lower the window to the bottom of the stack within its layer\&.
+.RE
+.PP
+\fB[settitledialog]\fR
+.RS 4
+Opens a dialog which can be used to set the window\(cqs title\&. Some applications may re\-set their own title from time\-to\-time, wiping out your setting\&.
+.RE
+.PP
+\fB[sendto]\fR
+.RS 4
+Sends the window to a different workspace\&. When you select the workspace with a middle\-click, valanwm will also change to the new workspace\&. A regular click only sends the window\&.
+.RE
+.PP
+\fB[layer]\fR
+.RS 4
+Adds a \(lqLayer\&...\(rq submenu which lets you change the layer of this window\&.
+.RE
+.PP
+\fB[alpha]\fR
+.RS 4
+Adds a \(lqTransparency\&...\(rq submenu which lets you change the focused and unfocused transparency of this window\&.
+.RE
+.PP
+\fB[extramenus]\fR
+.RS 4
+Adds the \(lqRemember\&...\(rq menu item, which allows you to specify which settings should be stored in the \(oqapps\(cq file (See
+\fBvalanwm\-apps(5)\fR
+for more details)\&.
+.RE
+.PP
+\fB[separator]\fR
+.RS 4
+Adds a horizontal line to the menu
+.RE
+.SH "FILES"
+.PP
+.B ~/.\&valanwm/menu
+.RS 4
+Default user root menu.
+.RE
+.PP
+.B @pkgdatadir@/menu
+.RS 4
+Distributed system-wide root menu.
+.RE
+.PP
+.B ~/.\&valanwm/windowmenu
+.RS 4
+Default user window menu.
+.RE
+.PP
+.B @pkgdatadir@/windowmenu
+.RS 4
+Distributed system-wide window menu.
+.RE
+.PP
+.B ~/.\&valanwm/init
+.RS 4
+Resource configuration file.
+.RE
+.SH "RESOURCES"
+.PP
+\fBsession.menuFile:\fR \fIlocation\fR
+.RS 4
+Specifies the root menu definition file.
+.RE
+.PP
+\fBsession.screen0.windowMenu:\fR \fIlocation\fR
+.RS 4
+Specifies the window menu definition file
+for X screen 0.
+.RE
+.SH "ENVIRONMENT"
+The command field of the exec tag supports
+shell environment variables.
+Variables may be inherited at startup or
+set through the SetEnv and Export commands.
+.PP
+.B FLUXBOX_TERMINAL
+.RS 4
+Terminal command used by the default menu
+and keyboard bindings.
+.RE
+.PP
+.B FLUXBOX_RUN
+.RS 4
+Run dialog command used by the default menu
+and keyboard bindings.
+.RE
+.PP
+These historical environment variable names
+are retained for compatibility.
+See
+.BR valanwm (1)
+and
+.BR valanwm-keys (5)
+for further details.
+.SH "EXAMPLES"
+.PP
+\fBRoot Menu\fR.
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+# ValanWM menu example
+[begin] (ValanWM)
+  [exec] (Terminal) {$FLUXBOX_TERMINAL}
+  [exec] (Run...) {$FLUXBOX_RUN}
+  [separator]
+  [applications]
+  [workspaces] (Workspaces)
+  [submenu] (ValanWM)
+    [config] (Configure)
+    [submenu] (Styles)
+      [stylesdir] (@pkgdatadir@/styles)
+      [stylesdir] (~/.\&valanwm/styles)
+    [end]
+    [reconfig] (Reload config)
+    [restart] (Restart)
+  [end]
+  [separator]
+  [exit] (Exit)
+[end]
+.fi
+.if n \{\
+.RE
+.\}
+.PP
+\fBDefault Window Menu\fR.
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+[begin]
+  [shade]
+  [stick]
+  [maximize]
+  [iconify]
+  [raise]
+  [lower]
+  [settitledialog]
+  [sendto]
+  [layer]
+  [alpha]
+  [extramenus]
+  [separator]
+  [close]
+[end]
+.fi
+.if n \{\
+.RE
+.\}
+.sp
+.SH "AUTHORS"
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+Jim Ramsay <i\&.am at jimramsay com> (>fluxbox\-1\&.0\&.0)
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+Curt Micol <asenchi at asenchi com> (>fluxbox\-0\&.9\&.11)
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+Tobias Klausmann <klausman at users sourceforge net> (\(lafluxbox\-0\&.9\&.11)
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+Grubert <grubert at users sourceforge net> (fluxbox)
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+Matthew Hawkins <matt at mh dropbear id au> (blackbox)
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+Wilbert Berendsen <wbsoft at xs4all nl> (blackbox)
+.RE
+.SH "SEE ALSO"
+.sp
+valanwm(1) valanwm\-keys(5) valanwm\-apps(5) xkill(1) iconv(1)
+.SH "AUTHOR"
+.PP
+\fBJim Ramsay\fR <\&i\&.am@jimramsay\&.com\&>
+.RS 4
+Author.
+.RE

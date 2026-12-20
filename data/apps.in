@@ -1,0 +1,5 @@
+[app] (name=@pkgprefix@valanrun@pkgsuffix@)
+  [Position]	(WINCENTER)	{0 0}
+  [Layer]	{2}
+  [Deco] {NONE}
+[end]

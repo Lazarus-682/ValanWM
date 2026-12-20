@@ -1,0 +1,126 @@
+.TH STARTVALANWM 1 "December 2026" "ValanWM" "ValanWM Manual"
+.SH NAME
+startvalanwm \- start a ValanWM session
+.SH SYNOPSIS
+.B startvalanwm
+.RB [ \-h | \-\-help ]
+.RB [ \-c | \-\-config
+.IR startupfile ]
+.SH DESCRIPTION
+.B startvalanwm
+initializes and starts a ValanWM desktop session
+on the X11 display.
+.PP
+The script sets the desktop environment variables
+and updates the D-Bus activation environment
+when the required utility is available.
+.PP
+By default, the script executes
+.IR ~/.valanwm/startup .
+If the startup file does not exist, a default
+startup script is generated.
+.PP
+Executable startup files are executed directly.
+Readable, non-executable startup files are
+executed using the shell.
+.PP
+ValanWM can be started from a display manager
+such as LightDM, or from an X11 session
+started using startx.
+.SH OPTIONS
+.TP
+.BR \-c ", " \-\-config " " \fIstartupfile\fR
+Use an alternative startup script.
+.TP
+.BR \-h ", " \-\-help
+Display usage information and exit.
+.SH FILES
+.TP
+.I ~/.valanwm/startup
+Default user startup script.
+.TP
+.I ~/.valanwm/backgrounds/
+User background directory.
+.TP
+.I ~/.valanwm/styles/
+User style directory.
+.TP
+.I ~/.valanwm/pixmaps/
+User pixmap directory.
+.TP
+.I ~/.Xmodmap
+Optional keyboard mapping.
+.TP
+.I ~/.fehbg
+Optional wallpaper restoration script.
+.SH ENVIRONMENT
+.TP
+.B DISPLAY
+Specifies the X11 display.
+.TP
+.B XAUTHORITY
+Specifies the X11 authorization file.
+.TP
+.B XDG_CURRENT_DESKTOP
+Set to ValanWM.
+.TP
+.B XDG_SESSION_DESKTOP
+Set to valanwm.
+.SH STARTUP SCRIPT
+The default startup script optionally loads
+the keyboard mapping and restores the wallpaper.
+.PP
+Additional applications may be started before
+the window manager.
+Long-running background applications should
+be started with an ampersand.
+.PP
+The final command should use exec to replace
+the shell with the window manager process.
+.SH EXAMPLES
+Start a normal ValanWM session:
+.PP
+.nf
+startvalanwm
+.fi
+.PP
+Use an alternative startup script:
+.PP
+.nf
+startvalanwm \-c ~/.valanwm/startup-test
+.fi
+.PP
+Start ValanWM on an existing Xephyr display:
+.PP
+.nf
+DISPLAY=:2 startvalanwm \-c ~/.valanwm/startup-test
+.fi
+.SH MIGRATION
+Users upgrading from an earlier installation
+should review their existing startup script.
+.PP
+An existing startup script is not automatically
+replaced during normal startup.
+.PP
+For Debian installations, use:
+.PP
+.nf
+exec /usr/bin/valanwm
+.fi
+.PP
+This prevents an older executable in
+/usr/local/bin from being selected through PATH.
+.SH SEE ALSO
+.BR valanwm (1),
+.BR valanwm-remote (1),
+.BR startx (1),
+.BR sh (1),
+.BR Xephyr (1)
+.SH AUTHORS
+Original Fluxbox startup script by Han Boetes
+<han@fluxbox.org>.
+.PP
+Original manual adaptation by Jim Ramsay
+<i.am@jimramsay.com>.
+.PP
+Adapted for ValanWM by the ValanWM contributors.

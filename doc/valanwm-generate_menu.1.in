@@ -1,0 +1,88 @@
+.TH VALANWM-GENERATE_MENU 1 "December 2026" "ValanWM" "ValanWM Manual"
+.SH NAME
+valanwm-generate_menu \- generate an application menu for ValanWM
+.SH SYNOPSIS
+.B valanwm-generate_menu
+.RI [ options ]
+.SH DESCRIPTION
+Generates a menu for the ValanWM window manager.
+The menu can include installed applications, desktop
+entries, icons and user-defined menu entries.
+.SH OPTIONS
+.TP
+.B \-k
+Include a KDE menu.
+.TP
+.B \-g
+Include a GNOME menu.
+.TP
+.B \-B
+Enable the backgrounds menu.
+.TP
+.B \-su
+Enable sudo commands.
+.TP
+.B \-r
+Keep empty menu entries.
+.TP
+.BI \-d " paths"
+Additional paths to search recursively for desktop files.
+.TP
+.B \-ds
+Perform a wider search for desktop files.
+.TP
+.BI \-i " paths"
+Additional paths to search for icons.
+.TP
+.B \-is
+Perform a wider search for icons.
+.TP
+.B \-in
+Disable icon searching.
+.TP
+.BI \-t " terminal"
+Specify the preferred terminal emulator.
+.TP
+.BI \-b " browser"
+Specify the preferred web browser.
+.TP
+.BI \-w " url"
+Specify the homepage for console browsers.
+.TP
+.BI \-m " title"
+Specify the menu title.
+.TP
+.BI \-o " file"
+Specify the output menu file.
+.TP
+.BI \-u " file"
+Specify the user submenu file.
+.TP
+.BI \-p " prefix"
+Specify the installation prefix.
+.TP
+.BI \-n " prefix"
+Specify the GNOME installation prefix.
+.TP
+.BI \-q " prefix"
+Specify the KDE installation prefix.
+.TP
+.B \-a
+Display the script authors.
+.TP
+.B \-h
+Display help and exit.
+.SH FILES
+.TP
+.I ~/.valanwm/menu
+Default output menu.
+.TP
+.I ~/.valanwm/usermenu
+User-defined submenu.
+.TP
+.I ~/.valanwm/menuconfig
+Menu generator configuration.
+.SH SEE ALSO
+.BR valanwm (1)
+.SH AUTHORS
+ValanWM contributors and the Fluxbox Team.

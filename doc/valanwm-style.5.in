@@ -1,0 +1,928 @@
+'\" t
+.\"     Title: valanwm-style
+.\"    Author: Henrik Kinnunen <fluxgen@fluxbox.org>
+.\" Generator: DocBook XSL Stylesheets v1.78.1 <http://docbook.sf.net/>
+.\"      Date: 08 February 2015
+.\"    Manual: ValanWM Manual
+.\"    Source: fluxbox-style.txt
+.\"  Language: English
+.\"
+.TH "VALANWM\-STYLE" "5" "December 2026" "ValanWM 17.0~alpha1.5" "ValanWM Manual"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+valanwm-style \- A comprehensive look at styles/themes for valanwm(1)\&.
+.SH "SYNOPSIS"
+.sp
+This document describes various options available for valanwm styles\&.
+.SH "DESCRIPTION"
+ValanWM styles define the visual appearance
+of the window manager.
+Styles use X11 resource syntax and may
+include external pixmap images.
+.PP
+A style can control window decorations,
+external tabs, menus, toolbar components,
+the slit and the desktop background.
+ValanWM also provides dedicated theme
+resources for its analog clock and calendar.
+.PP
+The distributed ValanHoneycomb style
+provides a dark appearance with gold accents.
+Styles can be selected from the Styles
+submenu of the default root menu.
+.PP
+ValanWM inherits much of its style mechanism
+from Fluxbox.
+Older styles may require adaptation to
+ValanWM's desktop components.
+.SH "STRUCTURE"
+.sp
+A style is made up of a few major components which then have their own sub\-directives\&. The major components are as follows:
+.sp
+The \fIwindow\&.*\fR directives control the appearance of the window frames, \fIwindow\&.tab\&.*\fR controls the appearance of the window tabs, \fImenu\&.*\fR controls the appearance of the popup menu that you see when you right click on the desktop\&. \fItoolbar\&.*\fR is the bar you will see at the top or bottom of your screen\&. Finally the \fIslit\&.*\fR has options you can use to customize the appearance of the slit\&. However if you don\(cqt set the slit directives specifically, the slit\(cqs appearance is controlled by the toolbar directives instead\&.
+.sp
+To understand how the style mechanism works, it is nice to know a little about how X11 resources work\&. X11 resources consist of a key and a value\&. The key is constructed of several smaller keys (sometimes referred to as children), delimited by a period (\&.)\&. Keys may also contain an asterisk (*) to serve as a wildcard, which means that one line of text will match several keys\&. This is useful for styles that are based on one or two colors\&.
+.sp
+A more complete reference to this can be found in X(7), section \fIRESOURCES\fR\&.
+.SH "LOCATION"
+.sp
+There are many places to store your styles, the most common is in your \fI~/\&.valanwm/styles\fR directory\&. The initial installation will place the default styles in \fI@pkgdatadir@/styles\fR providing a basic usable configuration\&.
+.sp
+When creating your own style, create a directory (normally the name of your style) in \fI~/\&.valanwm/styles/\fR (If the \fIstyles\fR directory doesn\(cqt exist, create that also)\&. While there isn\(cqt an official structure, it is common to create a directory named after your style and place your pixmaps directory (if required) in there along with a file called theme\&.cfg (may also be named style\&.cfg)\&. This file is where you will construct your style using the components covered later in this manual page\&. An example of steps taken when beginning a style project of your own may look like:
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+$ cd
+$ mkdir \-p ~/\&.valanwm/styles/YourStyle/pixmaps
+$ cd ~/\&.valanwm/styles/YourStyle
+$ nano theme\&.cfg
+.fi
+.if n \{\
+.RE
+.\}
+.sp
+Output of a packaged style should look like the following:
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+$ cd
+$ tar \-tjvf YourStyle\&.tar\&.bz2
+ \&.valanwm/styles/YourStyle/theme\&.cfg
+ \&.valanwm/styles/YourStyle/pixmaps
+ \&.valanwm/styles/YourStyle/pixmaps/stick\&.xpm
+ \&.\&.\&.
+.fi
+.if n \{\
+.RE
+.\}
+.sp
+Of course, all of these are just preferences, valanwm(1) allows for the customization of many things, including how you handle your styles\&. Just remember, however, that if you plan to distribute your style you may find some community bickering if you don\(cqt follow practices\&. :)
+.SH "STYLE OVERLAY"
+Personal style resources may be stored in
+a separate overlay file.
+The default location is:
+.PP
+.B ~/.\&valanwm/overlay
+.PP
+The location is configured in the init file:
+.PP
+.nf
+session.styleOverlay: ~/.\&valanwm/overlay
+.fi
+.PP
+The overlay resource database is merged
+with the selected style database.
+Matching resource entries from the overlay
+replace those in the original database.
+Normal X11 resource matching rules still apply.
+.PP
+For example, the following overlay retains
+a blue second hand when changing styles:
+.PP
+.nf
+valan.clock.secondColor: #38A9FF
+.fi
+.PP
+To prevent style-driven background changes:
+.PP
+.nf
+background: unset
+.fi
+.SH "CREATING YOUR STYLE"
+.sp
+As discussed above, valanwm(1) allows you to configure its four main components: the toolbar, menus, slit and window decorations\&. Remember that you can customize the slit with its own directives, otherwise the slit will take the appearance of the toolbar\&.
+.sp
+Here are some quick examples to illustrate basic syntax:
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+toolbar\&.clock\&.color: green
+.fi
+.if n \{\
+.RE
+.\}
+.sp
+This sets the color resource of the toolbar clock to \fIgreen\fR\&. Another example:
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+menu*color:     rgb:3/4/5
+.fi
+.if n \{\
+.RE
+.\}
+.sp
+This sets the color resource of the menu and all of its \fIchildren\fR to \(oqrgb:3/4/5\(cq\&. (For a description of color names, see X(1)\&.) So this one also applies to \fImenu\&.title\&.color\fR and \fImenu\&.frame\&.color\fR\&. And with
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+*font:  \-b&h\-lucida\-medium\-r\-normal\-*\-*\-140\-*
+.fi
+.if n \{\
+.RE
+.\}
+.sp
+you set the font resource for all keys to this font name all at once (For information about the fonts installed on your system, you can use a program like xfontsel(1), gtkfontsel, or xlsfonts(1)\&.)
+.sp
+In the last example you will notice the wildcard (*) before font\&. In a ValanWM style you can set a value with a wildcard\&. The example means that every font in the style will be what is specified\&. You can do this with any component/value\&. For example if you wanted all of the text to be one color you would do:
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+*textColor:  rgb:3/4/5
+.fi
+.if n \{\
+.RE
+.\}
+.sp
+This means that you can setup a very simple style with very few properties\&. See the EXAMPLES below for an example of this in practice\&. valanwm(1) also allows you to override wildcards in your style\&. Lets take our example above and add an override for the toolbar\&.clock\&.textColor component:
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+*textColor: rgb:3/4/5
+toolbar\&.clock\&.textColor: rgb:255/0/0
+.fi
+.if n \{\
+.RE
+.\}
+.sp
+With that all of the text will be \fIrgb:3/4/5\fR except the toolbar clock text which will be \fIrgb:255/0/0\fR\&.
+.sp
+Now what makes valanwm(1) so spectacular is its ability to render textures on the fly\&. A texture is a fillpattern that you see on some styles\&. Texture descriptions are specified directly to the key that they should apply to, e\&.g\&.:
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+toolbar\&.clock:  Raised Gradient Diagonal Bevel1
+toolbar\&.clock\&.color:    rgb:8/6/4
+toolbar\&.clock\&.colorTo:  rgb:4/3/2
+.fi
+.if n \{\
+.RE
+.\}
+.sp
+Don\(cqt worry, we will explain what these mean\&. A texture description consists of up to five fields, which are as follows:
+.PP
+\fBFlat | Raised | Sunken\fR. gives the component either a flat, raised or sunken appearance\&.
+.PP
+\fBGradient | Solid\fR. tells valanwm(1) to draw either a solid color or a gradient texture\&.
+.PP
+\fBHorizontal | Vertical | Diagonal | Crossdiagonal | Pipecross | Elliptic | Rectangle | Pyramid\fR. Select one of these texture types\&. They only work when
+\fBGradient\fR
+is specified\&.
+.PP
+\fBInterlaced\fR. tells valanwm(1) to interlace the texture (darken every other line)\&. This option is most commonly used with gradiented textures, but it also works in solid textures\&.
+.PP
+\fBBevel1 | Bevel2\fR. tells valanwm(1) which type of bevel to use\&. Bevel1 is the default bevel\&. The shading is placed on the edge of the image\&. Bevel2 is an alternative\&. The shading is placed one pixel in from the edge of the image\&.
+.sp
+Instead of a texture description, also the option \fBParentRelative\fR is available, which makes the component appear as a part of its parent, e\&.g\&. totally transparent\&.
+.sp
+Or for even more possibilities Pixmap\&. If pixmap texture is specified (it might not be necessary on every occasion) the pixmap file is specified in a separate pixmap resource\&.
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+toolbar\&.clock: pixmap
+toolbar\&.clock\&.pixmap: clock_background\&.xpm
+.fi
+.if n \{\
+.RE
+.\}
+.sp
+This feature might need some investigation, reports say that sometimes the resources color and colorTo must be set and then they may not be set\&.
+.sp
+All gradiented textures are composed of two color values: the \fIcolor\fR and \fIcolorTo\fR resources\&. When \fBInterlaced\fR is used in \fBSolid\fR mode, the \fIcolorTo\fR resource is used to find the interlacing color\&.
+.SS "ValanWM texture extensions"
+ValanWM recognizes the additional texture
+modifiers metallic and glass.
+.PP
+.B metallic
+adds a metallic bevel to supported rendered
+textures.
+Rounded components can use antialiased
+metallic edges.
+.PP
+.B glass
+allows supported menu textures to be blended
+over their underlying material.
+.PP
+Examples from ValanHoneycomb:
+.PP
+.nf
+menu.title: raised gradient vertical glass
+menu.title.alpha: 128
+menu.hilite: raised gradient vertical glass metallic
+menu.hilite.alpha: 128
+toolbar: tiled pixmap metallic
+toolbar.pixmap: marble.png
+.fi
+.PP
+Texture alpha values are decimal integers
+limited to the range 0 through 255.
+Missing or invalid values default to 255.
+Zero represents fully transparent glass,
+while 255 represents an opaque texture.
+.PP
+The glass effect is distinct from whole-window
+transparency.
+The available rendering effects depend on
+the component using the texture.
+.SH "FONT EFFECTS"
+.sp
+In addition to specifying the font\-family and the font\-weight via the supported font\-rendering\-engine (eg, Xft), valanwm(1) supports some effects: \fIhalo\fR and \fIshadow\fR\&. To set the shadow effect:
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+menu\&.title\&.font: sans\-8:bold
+menu\&.title\&.effect: shadow
+menu\&.title\&.shadow\&.color: green
+menu\&.title\&.shadow\&.x: 3
+menu\&.title\&.shadow\&.y: 3
+.fi
+.if n \{\
+.RE
+.\}
+.sp
+To set the halo effect:
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+menu\&.title\&.font: sans\-8:bold
+menu\&.title\&.effect: halo
+menu\&.title\&.halo\&.color: green
+.fi
+.if n \{\
+.RE
+.\}
+.SS "FONT SELECTION"
+Use fc-list to list installed fonts and
+fc-match to inspect font matching.
+.PP
+Examples:
+.PP
+.nf
+fc-match sans
+fc-match monospace
+.fi
+.PP
+Font availability and rendering depend
+on the installed fonts and font backend.
+.SH "COMPONENT REFERENCE"
+The following sections list common style
+resources inherited from the traditional
+theme mechanism, together with ValanWM
+extensions.
+Not all resources apply to every component.
+.PP
+Sizes in pixels (the borderWidth, bevelWidth, handleWidth and height items, menu\&.itemHeight and menu\&.titleHeight) are limited to 0 to 1024; a smaller value counts as 0, a larger one as 1024\&. menu\&.titleHeight is at least 1, and a negative window\&.handleWidth counts as 1\&. An <integer> that is not a number, or does not fit into an integer, counts as 0\&.
+.SH "WINDOW OPTIONS"
+.sp
+Many, many things you can do with window design in valanwm(1), below are your options\&. Have fun\&.
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-
+window\&.bevelWidth:              <integer>
+window\&.borderColor:             <color>
+window\&.borderWidth:             <integer>
+window\&.button\&.focus:            <texture type>
+window\&.button\&.focus\&.color:      <color>
+window\&.button\&.focus\&.colorTo:    <color>
+window\&.button\&.focus\&.picColor:   <color>
+window\&.button\&.focus\&.pixmap:     <filename>
+window\&.button\&.pressed: <texture type>
+window\&.button\&.pressed\&.color:    <color>
+window\&.button\&.pressed\&.colorTo:  <color>
+window\&.button\&.pressed\&.pixmap:   <filename>
+window\&.button\&.unfocus:          <texture type>
+window\&.button\&.unfocus\&.color:    <color>
+window\&.button\&.unfocus\&.colorTo:  <color>
+window\&.button\&.unfocus\&.picColor: <color>
+window\&.button\&.unfocus\&.pixmap:   <filename>
+window\&.close\&.pixmap:            <filename>
+window\&.close\&.pressed\&.pixmap:    <filename>
+window\&.close\&.unfocus\&.pixmap:    <filename>
+window\&.frame\&.focusColor:        <color>
+window\&.frame\&.unfocusColor:      <color>
+window\&.grip\&.focus:              <texture type>
+window\&.grip\&.focus\&.color:        <color>
+window\&.grip\&.focus\&.colorTo:      <color>
+window\&.grip\&.focus\&.pixmap:       <filename>
+window\&.grip\&.unfocus:            <texture type>
+window\&.grip\&.unfocus\&.color:      <color>
+window\&.grip\&.unfocus\&.colorTo:    <color>
+window\&.grip\&.unfocus\&.pixmap:     <filename>
+window\&.handle\&.focus:            <texture type>
+window\&.handle\&.focus\&.color:      <color>
+window\&.handle\&.focus\&.colorTo:    <color>
+window\&.handle\&.focus\&.pixmap:     <filename>
+window\&.handle\&.unfocus:          <texture type>
+window\&.handle\&.unfocus\&.color:    <color>
+window\&.handle\&.unfocus\&.colorTo:  <color>
+window\&.handle\&.unfocus\&.pixmap:   <filename>
+window\&.handleWidth:             <integer>
+window\&.iconify\&.pixmap:          <filename>
+window\&.iconify\&.pressed\&.pixmap:  <filename>
+window\&.iconify\&.unfocus\&.pixmap:  <filename>
+window\&.justify:                 <{Left|Right|Center}>
+window\&.label\&.active:            <texture type>
+window\&.label\&.active\&.textColor:  <color>
+window\&.label\&.focus:             <texture type>
+window\&.label\&.focus\&.color:       <color>
+window\&.label\&.focus\&.colorTo:     <color>
+window\&.label\&.focus\&.font:        <font>
+window\&.label\&.focus\&.pixmap:      <filename>
+window\&.label\&.unfocus:           <texture type>
+window\&.label\&.unfocus\&.color:     <color>
+window\&.label\&.unfocus\&.colorTo:   <color>
+window\&.label\&.unfocus\&.font:      <font>
+window\&.label\&.unfocus\&.pixmap:    <filename>
+window\&.label\&.focus\&.textColor:   <color>
+window\&.label\&.unfocus\&.textColor: <color>
+window\&.maximize\&.pixmap:         <filename>
+window\&.maximize\&.pressed\&.pixmap: <filename>
+window\&.maximize\&.unfocus\&.pixmap: <filename>
+window\&.roundCorners:            <{Top|Bottom}{Left|Right}>
+window\&.shade\&.pixmap:            <filename>
+window\&.shade\&.pressed\&.pixmap:    <filename>
+window\&.shade\&.unfocus\&.pixmap:    <filename>
+window\&.stick\&.pixmap:            <filename>
+window\&.stick\&.pressed\&.pixmap:    <filename>
+window\&.stick\&.unfocus\&.pixmap:    <filename>
+window\&.stuck\&.pixmap:            <filename>
+window\&.stuck\&.unfocus\&.pixmap:    <filename>
+window\&.lhalf\&.pixmap:            <filename>
+window\&.lhalf\&.unfocus\&.pixmap:    <filename>
+window\&.rhalf\&.pixmap:            <filename>
+window\&.rhalf\&.unfocus\&.pixmap:    <filename>
+window\&.title\&.focus:             <texture type>
+window\&.title\&.focus\&.color:       <color>
+window\&.title\&.focus\&.colorTo:     <color>
+window\&.title\&.focus\&.pixmap:      <filename>
+window\&.title\&.height:            <integer>
+window\&.title\&.unfocus:           <texture type>
+window\&.title\&.unfocus\&.color:     <color>
+window\&.title\&.unfocus\&.colorTo:   <color>
+window\&.title\&.unfocus\&.pixmap:    <filename>
+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-
+.fi
+.if n \{\
+.RE
+.\}
+.SH "MENU OPTIONS"
+.sp
+Everything you need to make your menu look pretty\&.
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-
+menu\&.bevelWidth:                <integer>
+menu\&.borderColor:               <color>
+menu\&.borderWidth:               <integer>
+menu\&.bullet:                    <{empty|square|triangle|diamond}>
+menu\&.bullet\&.position:           <{left|right}>
+menu\&.frame:                     <texture type>
+menu\&.frame\&.color:               <color>
+menu\&.frame\&.colorTo:             <color>
+menu\&.frame\&.disableColor:        <color>
+menu\&.frame\&.font:                <font>
+menu\&.frame\&.justify:             <{Left|Right|Center}>
+menu\&.frame\&.pixmap:              <filename>
+menu\&.frame\&.textColor:           <color>
+menu\&.hilite:                    <texture type>
+menu\&.hilite\&.color:              <color>
+menu\&.hilite\&.colorTo:            <color>
+menu\&.hilite\&.font:               <font>
+menu\&.hilite\&.justify:            <{left|center|right}>
+menu\&.hilite\&.pixmap:             <filename>
+menu\&.hilite\&.textColor:          <color>
+menu\&.itemHeight:                <integer>
+menu\&.title:                     <texture type>
+menu\&.title\&.color:               <color>
+menu\&.title\&.colorTo:             <color>
+menu\&.title\&.font:                <font>
+menu\&.title\&.pixmap:              <filename>
+menu\&.title\&.textColor:           <color>
+menu\&.title\&.justify:             <{Left|Right|Center}>
+menu\&.titleHeight:               <integer>
+menu\&.roundCorners:              <{Top|Bottom}{Left|Right}>
+menu\&.selected\&.pixmap:           <filename>
+menu\&.submenu\&.pixmap:            <filename>
+menu\&.unselected\&.pixmap:         <filename>
+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-
+.fi
+.if n \{\
+.RE
+.\}
+.SS "ValanWM menu extensions"
+.PP
+.nf
+menu.hilite.shape: hierarchical
+menu.hilite.bevelWidth: 1
+menu.frame.labelColor: #FFF4D6
+menu.frame.underlineColor: #D6B66B
+menu.title.alpha: 128
+menu.hilite.alpha: 128
+.fi
+.PP
+The hierarchical highlight shape supports
+rounded highlight geometry.
+The default shape value is none.
+Highlight ends are rounded according to
+the position of connected parent menus
+and submenus.
+An end facing a connected menu remains
+straight.
+Detached menus are excluded from this
+connection logic.
+Rounded highlight masks require an item
+height of at least eight pixels and an
+item width at least equal to its height.
+.PP
+When the metallic texture modifier is used,
+hilite.bevelWidth controls the metallic
+highlight border.
+The value is limited to zero through three
+pixels, with a fallback value of one.
+Zero disables this border.
+.PP
+The frame.labelColor resource controls
+dedicated menu labels and falls back to
+the frame.textColor resource.
+The frame.underlineColor resource controls
+the menu underline color.
+.PP
+Menu item and title heights may increase
+to accommodate the configured fonts and
+bevel width.
+.SH "BACKGROUND"
+.sp
+A style may specify a desktop background.
+If no background resource is loaded,
+RootTheme does not change the background.
+.PP
+The special value unset disables background
+processing.
+The value none attempts to restore the saved
+wallpaper on the initial application and
+otherwise leaves the background unchanged.
+.PP
+The centered, aspect, tiled and fullscreen
+options use an image specified by
+background.pixmap.
+The random option accepts a directory.
+.PP
+Solid colors, gradients and modula patterns
+use the background color resources.
+.PP
+ValanWM normally invokes valansetbg with
+separate program arguments rather than
+passing style values through a shell.
+If the external background utilities are
+unavailable, ordinary texture backgrounds
+can be rendered internally.
+.PP
+See
+.BR valansetbg (1)
+and
+.BR valansetroot (1)
+for additional background options.
+
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+background: centered|aspect|tiled|fullscreen|random|solid|gradient <texture>|mod|none|unset
+background\&.pixmap: <file or directory>
+background\&.color: <color>
+background\&.colorTo: <color>
+background\&.modX: <integer>
+background\&.modY: <integer>
+.fi
+.if n \{\
+.RE
+.\}
+.SH "SLIT"
+.sp
+Here are all of the options for the slit\&.
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-
+slit: <texture type>
+slit\&.bevelWidth: <integer>
+slit\&.borderColor: <color>
+slit\&.borderWidth:               <integer>
+slit\&.color:                     <color>
+slit\&.colorTo:                   <color>
+slit\&.pixmap:                    <filename>
+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-
+.fi
+.if n \{\
+.RE
+.\}
+.SH "TOOLBAR OPTIONS"
+.sp
+Below you will find all of the configuration possibilities for the toolbar\&. The list is pretty extensive and offers you many options to make your toolbar look just the way you want it\&.
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-
+toolbar: <texture type>
+toolbar\&.bevelWidth:             <integer (0\-255)>
+toolbar\&.borderColor:            <color>
+toolbar\&.borderWidth:            <integer>
+toolbar\&.button\&.scale:           <integer>
+toolbar\&.color:                  <color>
+toolbar\&.colorTo:                <color>
+toolbar\&.clock:                  <texture type>
+toolbar\&.clock\&.borderColor:      <color>
+toolbar\&.clock\&.borderWidth:      <integer>
+toolbar\&.clock\&.font:             <font>
+toolbar\&.clock\&.justify:          <{Left|Right|Center}>
+toolbar\&.clock\&.pixmap:           <filename>
+toolbar\&.clock\&.color:            <color>
+toolbar\&.clock\&.colorTo:          <color>
+toolbar\&.clock\&.textColor:        <color>
+toolbar\&.height:                 <integer>
+toolbar\&.iconbar\&.focused:        <texture type>
+toolbar\&.iconbar\&.focused\&.color:  <color>
+toolbar\&.iconbar\&.focused\&.colorTo:<color>
+toolbar\&.iconbar\&.focused\&.pixmap: <filename>
+toolbar\&.iconbar\&.unfocused:      <texture type>
+toolbar\&.iconbar\&.unfocused\&.color:  <color>
+toolbar\&.iconbar\&.unfocused\&.colorTo: <color>
+toolbar\&.iconbar\&.unfocused\&.pixmap: <filename>
+toolbar\&.iconbar\&.empty:          <texture type>
+toolbar\&.iconbar\&.empty\&.color:    <color>
+toolbar\&.iconbar\&.empty\&.colorTo:  <color>
+toolbar\&.iconbar\&.empty\&.pixmap:   <filename>
+toolbar\&.iconbar\&.focused\&.borderColor: <color>
+toolbar\&.iconbar\&.focused\&.borderWidth:    <integer>
+toolbar\&.iconbar\&.unfocused\&.borderColor: <color>
+toolbar\&.iconbar\&.unfocused\&.borderWidth:  <integer>
+toolbar\&.iconbar\&.borderColor:    <color>
+toolbar\&.iconbar\&.borderWidth:    <integer>
+toolbar\&.iconbar\&.focused\&.font:   <font>
+toolbar\&.iconbar\&.focused\&.justify:        <{Left|Right|Center}>
+toolbar\&.iconbar\&.focused\&.textColor: <color>
+toolbar\&.iconbar\&.unfocused\&.font: <font>
+toolbar\&.iconbar\&.unfocused\&.justify:      <{Left|Right|Center}>
+toolbar\&.iconbar\&.unfocused\&.textColor: <color>
+toolbar\&.pixmap:                 <filename>
+toolbar\&.shaped:                 <boolean>
+toolbar\&.workspace\&.font:         <font>
+toolbar\&.workspace\&.justify:      <{Left|Right|Center}>
+toolbar\&.workspace\&.textColor:    <color>
+toolbar\&.workspace:              <texture type>
+toolbar\&.workspace\&.borderColor:  <color>
+toolbar\&.workspace\&.borderWidth:  <integer>
+toolbar\&.workspace\&.color:        <color>
+toolbar\&.workspace\&.colorTo:      <color>
+toolbar\&.workspace\&.pixmap:       <filename>
+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-
+.fi
+.if n \{\
+.RE
+.\}
+.SH "ROUNDED TOOLBAR GEOMETRY"
+ValanWM supports rounded toolbar ends.
+.PP
+.nf
+toolbar.shaped: true
+toolbar.shape: roundboth
+toolbar.borderWidth: 0
+.fi
+.PP
+The supported shape values are:
+.TP
+.B default
+Use the traditional placement-dependent shape.
+.TP
+.B roundleft
+Round the starting end of the toolbar.
+.TP
+.B roundright
+Round the opposite end of the toolbar.
+.TP
+.B roundboth
+Round both ends of the toolbar.
+.PP
+Rounded ends require a zero border width,
+a toolbar thickness of at least eight pixels,
+and a length at least equal to its thickness.
+Vertical toolbars adapt the rounded ends
+to their orientation.
+.PP
+The toolbar.button.size resource is
+registered by the toolbar theme.
+Its initial internal value is -1.
+The accessor limits the returned value
+to the supported nonnegative theme size range.
+.SH "VALANWM THEME EXTENSIONS"
+ValanWM extends the traditional style resources
+with dedicated resources for its analog clock
+and calendar.
+The following examples show the built-in
+fallback values.
+.SS "ValanClock"
+.PP
+.nf
+valan.clock.faceColor: #101010
+valan.clock.handColor: #D4AF37
+valan.clock.secondColor: #FF4545
+valan.clock.tickColor: #D4AF37
+valan.clock.borderColor: #D4AF37
+valan.clock.secondWidth: 1
+valan.clock.showSeconds: true
+valan.clock.font: sans:pixelsize=12
+.fi
+.PP
+The color resources control the clock face,
+hands, second hand, tick marks and border.
+The secondWidth resource controls the width
+of the second hand.
+The showSeconds resource controls its visibility.
+The font resource specifies the clock font.
+.PP
+These resources belong to the analog valanclock
+toolbar tool, not the traditional clock tool.
+.SS "ValanCalendar"
+.PP
+.nf
+valan.calendar.backgroundColor: #101010
+valan.calendar.borderColor: #D4AF37
+valan.calendar.headingColor: #D4AF37
+valan.calendar.dayColor: #D4AF37
+valan.calendar.holidayColor: #FF4545
+valan.calendar.nameDayColor: #F4DE8B
+valan.calendar.todayBackgroundColor: #38A9FF
+valan.calendar.todayTextColor: #101010
+valan.calendar.inactiveColor: #666666
+valan.calendar.gridColor: #51462B
+.fi
+.PP
+These resources define the calendar background,
+border, headings, dates, holidays, current-day
+highlight and grid.
+.PP
+The nameDayColor resource is registered but
+is not currently used by the calendar renderer.
+Changing it has no documented visual effect
+in this release.
+.SS "Moon phases"
+.PP
+.nf
+valan.calendar.moon.lightColor: #F4DDA0
+valan.calendar.moon.darkColor: #101010
+valan.calendar.moon.borderColor: #B08D57
+valan.calendar.moon.size: 20
+valan.calendar.moon.visible: true
+.fi
+.PP
+The moon size specifies the requested diameter
+in pixels.
+The actual diameter is limited by the available
+space within the calendar cell.
+.SS "Personal note markers"
+.PP
+.nf
+valan.calendar.star.color: #D4AF37
+valan.calendar.star.size: 14
+valan.calendar.star.visible: true
+.fi
+.PP
+Personal notes are indicated by a star.
+The size is limited by the available cell space.
+The visible resource controls whether the
+note marker is displayed.
+.SS "Calendar fonts"
+.PP
+.nf
+valan.calendar.headingFont: sans:pixelsize=28:weight=bold
+valan.calendar.dayFont: sans:pixelsize=22
+valan.calendar.noteFont: sans:pixelsize=16
+.fi
+.PP
+Separate fonts are provided for headings,
+day numbers and supplementary calendar text.
+The note font is also used by the note editor.
+.SS "Fixed visual elements"
+The current implementation uses fixed colors
+for several ValanWM-specific components.
+These include the honeycomb outlines,
+workspace triangles and the principal colors
+of the date, network and audio indicators.
+.PP
+The ValanSigil help menu and ValanAudio menu
+use the menu theme.
+Not every visual element has an independent
+style resource in this release.
+.SH "TOOLTIP OPTIONS"
+ValanWM provides a dedicated tooltip theme.
+.PP
+Example from ValanHoneycomb:
+.PP
+.nf
+tooltip: raised tiled pixmap metallic
+tooltip.pixmap: marble.png
+tooltip.color: #101010
+tooltip.textColor: #F4DDA0
+tooltip.font: sans:pixelsize=14
+tooltip.shape: roundboth
+tooltip.padding: 5
+.fi
+.PP
+If the tooltip texture is missing, the
+toolbar texture is used as a fallback.
+The remaining fallback values are the
+text color, font, shape and padding
+shown above.
+.PP
+The shape values roundleft, roundright
+and roundboth provide rounded ends.
+Other shape values leave the tooltip
+rectangular.
+The padding resource controls the space
+around the text.
+.SH "VALANSIGIL HELP THEME"
+The ValanSigil quick help menu uses
+the standard menu theme mechanism with
+the resource prefix valan.help instead
+of menu.
+Missing resources can inherit values
+from the ordinary menu theme.
+.PP
+ValanHoneycomb provides the following
+help menu overrides:
+.PP
+.nf
+valan.help.title.font: sans-16:bold
+valan.help.frame.font: sans-18:bold
+valan.help.hilite.font: sans-18:bold
+valan.help.frame.labelColor: #E8E0D0
+valan.help.itemHeight: 36
+valan.help.titleHeight: 32
+.fi
+.PP
+This allows the help menu to use larger
+fonts and different colors independently
+of ordinary desktop menus.
+.SH "VALANHONEYCOMB"
+The distributed ValanHoneycomb style combines
+dark marble textures, gold text, brass-colored
+borders and blue menu highlights.
+.PP
+The style directory contains theme.cfg
+and the marble.png texture.
+.PP
+ValanHoneycomb overrides several of the
+built-in ValanWM theme fallback values:
+.PP
+.nf
+valan.clock.secondColor: #38A9FF
+valan.calendar.headingFont: sans:pixelsize=22:weight=bold
+valan.calendar.dayFont: sans:pixelsize=18
+valan.calendar.moon.lightColor: #D4AF37
+valan.calendar.moon.borderColor: #E0E5EC
+.fi
+.PP
+The remaining clock and calendar resources
+use the same values as their built-in fallbacks.
+.SH "EXAMPLES"
+.sp
+This list may seem intimidating, but remember, when you create your own style you can easily set a majority of these keys with a single component\&. For an example of this:
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-
+*color: slategrey
+*colorTo:       darkslategrey
+*unfocus\&.color: darkslategrey
+*unfocus\&.colorTo:       black
+*textColor:     white
+*unfocus\&.textColor:     lightgrey
+*font:  lucidasans\-10
+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-
+.fi
+.if n \{\
+.RE
+.\}
+.sp
+This sets nice defaults for many components\&.
+.SH "COLOR FORMATS"
+Colors use X11 color specifications.
+Examples:
+.PP
+.nf
+#D4AF37
+#101010
+rgb:d4/af/37
+rgb:ff/00/00
+gold
+white
+.fi
+.PP
+The components of an rgb: specification
+are hexadecimal, not decimal.
+Each component may contain one to four
+hexadecimal digits.
+Named colors depend on the X11 color database.
+See
+.BR X (7)
+for additional information.
+.SH "AUTHORS"
+ValanWM is developed by Mikael \[u00D6]hlin
+and is derived from Fluxbox.
+.PP
+Fluxbox was developed by Henrik Kinnunen
+and numerous contributors.
+Blackbox was developed by Brad Hughes
+and Jeff Raven.
+.PP
+The original style manual was compiled by
+Curt "Asenchi" Micol with contributions
+from Grubert and others.
+.PP
+The ValanHoneycomb style is based on
+zimek_green by tenner (2007), licensed under
+Creative Commons Attribution-ShareAlike 3.0
+as recorded in the distributed theme file.
+It was adapted for ValanWM in 2026.
+.SH "SEE ALSO"
+.sp
+valanwm(1) valansetbg(1) valansetroot(1) valanwm\-menu(5)
+.SH "AUTHOR"
+.PP
+\fBHenrik Kinnunen\fR <\&fluxgen@fluxbox\&.org\&>
+.RS 4
+Author.
+.RE

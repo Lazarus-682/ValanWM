@@ -1,0 +1,134 @@
+valanwm (17.0~alpha1.7-6) trixie; urgency=medium
+
+  * Document the license and provenance of the Valan and Rafn wallpaper.
+
+ -- Mikael Öhlin <mikaelohlin20@gmail.com>  Sun, 20 Dec 2026 20:56:11 +0100
+
+valanwm (17.0~alpha1.7-5) trixie; urgency=medium
+
+  * Validate toolbar head selection against active heads.
+  * Remove All Heads from the toolbar head menu.
+  * Keep toolbar placement and reserved workspace area on the same head.
+  * Correct LeftBottom placement on vertically offset heads.
+  * Preserve the saved head preference when falling back to Head 1.
+
+ -- Mikael Öhlin <mikaelohlin20@gmail.com>  Sun, 20 Dec 2026 18:49:57 +0100
+
+valanwm (17.0~alpha1.7-4) trixie; urgency=medium
+
+  * Show live window titles when hovering over honeycomb icons.
+  * Adapt tooltip placement to the toolbar and monitor boundaries.
+  * Install the Valan and Rafn wallpaper and select it for new
+    startvalanwm profiles when feh is available and no .fehbg exists.
+  * Recommend feh for wallpaper support.
+
+ -- Mikael Öhlin <mikaelohlin20@gmail.com>  Sat, 19 Dec 2026 06:04:24 +0100
+
+valanwm (17.0~alpha1.7-3) trixie; urgency=medium
+
+  * Add workspace-wide close, iconify and deiconify shortcuts.
+  * Add bilingual keyboard shortcut reference to ValanHelp.
+  * Add adaptive scrollable help menus with a draggable gold scrollbar.
+  * Support mouse wheel and keyboard navigation in help menus.
+  * Clarify workspace scope and toolbar controls in quick help.
+  * Improve terminal command generation for GNOME Terminal and xterm.
+  * Remove the default browser homepage and fix script build dependencies.
+  * Fix mouse wheel handling for volume and workspace controls.
+  * Move the toolbar context menu to the right mouse button.
+  * Integrate compact and stacked honeycomb and workspace layouts.
+  * Preserve active menu and submenu indices when removing items.
+  * Add standalone GIO memory and file descriptor regression test.
+  * Use iconified as the canonical property name while retaining
+    compatibility with minimized.
+  * Reject malformed foreach filters and unknown explicit match
+    properties to prevent unintended mass actions.
+
+ -- Mikael Öhlin <mikaelohlin20@gmail.com>  Sat, 19 Dec 2026 02:52:48 +0100
+
+valanwm (17.0~alpha1.7-2) trixie; urgency=medium
+
+  * Constrain external tabs and rainbow dots to individual monitors.
+  * Add a four-pixel safety margin at monitor boundaries.
+  * Account for external tab border width when positioning tabs.
+
+ -- Mikael Öhlin <mikaelohlin20@gmail.com>  Fri, 18 Dec 2026 14:16:35 +0100
+
+valanwm (17.0~alpha1.7-1) trixie; urgency=medium
+
+  * Add native themed About dialog.
+  * Add bilingual terminal command reference to ValanHelp.
+  * Add configurable toolbar height with automatic sizing.
+  * Integrate adaptive workspace triangles into the toolbar.
+  * Integrate adaptive twelve-cell honeycomb into the toolbar.
+  * Enable integrated honeycomb in default configuration.
+  * Adapt date, network and audio text sizes to toolbar height.
+
+ -- Mikael Öhlin <mikaelohlin20@gmail.com>  Fri, 18 Dec 2026 12:53:00 +0100
+
+valanwm (17.0~alpha1.6-1+deb13u2) trixie; urgency=medium
+
+  * Build ValanWM alpha1.6 for Debian 13.
+
+ -- Mikael Öhlin <mikaelohlin20@gmail.com>  Wed, 16 Dec 2026 21:34:58 +0100
+
+valanwm (17.0~alpha1.6-1) UNRELEASED; urgency=medium
+
+  * Fix theme and recursive menu geometry updates on Reconfigure.
+
+ -- Mikael Öhlin <mikaelohlin20@gmail.com>  Wed, 16 Dec 2026 21:34:57 +0100
+
+valanwm (17.0~alpha1.5-1) UNRELEASED; urgency=medium
+
+  * Arm the shutdown watchdog when termination signals arrive.
+  * Prevent repeated signals from extending the shutdown timeout.
+  * Avoid blocking output during emergency X11 shutdown.
+  * Remove duplicate SIGSEGV handler registration.
+
+ -- Mikael Öhlin <mikaelohlin20@gmail.com>  Tue, 15 Dec 2026 21:59:35 +0100
+
+valanwm (17.0~alpha1.4-1) UNRELEASED; urgency=medium
+
+  * Hide rainbow dots and tab indicators when tab decorations are disabled.
+  * Prevent external window controls from appearing in fullscreen mode.
+
+ -- Mikael Öhlin <mikaelohlin20@gmail.com>  Sun, 13 Dec 2026 17:19:01 +0100
+
+valanwm (17.0~alpha1.3-1) UNRELEASED; urgency=medium
+
+  * Fix external tabs and rainbow dots across Motif decoration changes.
+
+ -- Mikael Öhlin <mikaelohlin20@gmail.com>  Sun, 13 Dec 2026 09:10:52 +0100
+
+valanwm (17.0~alpha1.2-1) UNRELEASED; urgency=medium
+
+  * Prepare ValanWM Alpha 1.2 Christmas release.
+  * Update all twelve manual pages.
+  * Document ValanWM desktop and theme extensions.
+  * Update program identity and localized command-line help.
+  * Improve background utility reliability and argument handling.
+  * Improve X11 resource and memory cleanup.
+  * Fix dangling window references in ShortcutManager.
+  * Improve application launcher and session integration.
+  * Exclude themes with unverified distribution rights.
+  * Introduce an original ValanRun icon.
+  * Document bundled theme licenses and attribution.
+  * Exclude legacy Fluxbox Vim extensions pending license verification.
+  * Replace obsolete pkg-config build dependency with pkgconf.
+
+ -- Mikael Öhlin <mikaelohlin20@gmail.com>  Sun, 13 Dec 2026 00:09:16 +0100
+
+valanwm (17.0~alpha1-2) bookworm; urgency=medium
+
+  * Add ValanSigil quick help menu.
+  * Add independent configurable help menu theme.
+  * Support configurable fonts, colors and row heights.
+  * Support dynamic help theme reconfiguration.
+  * Add Swedish and English quick help translations.
+
+ -- Mikael Öhlin <mikaelohlin20@gmail.com>  Tue, 08 Dec 2026 20:42:00 +0100
+
+valanwm (17.0~alpha1-1) UNRELEASED; urgency=medium
+
+  * Initial Debian packaging for ValanWM 17.0 Alpha 1.
+
+ -- Mikael Öhlin <mikaelohlin20@gmail.com>  Mon, 07 Dec 2026 22:32:35 +0100

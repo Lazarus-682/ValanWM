@@ -1,0 +1,46 @@
+CLEANFILES += \
+	doc/valanrun.1 \
+	doc/valansetbg.1 \
+	doc/valansetroot.1 \
+	doc/valanwm-apps.5 \
+	doc/valanwm-keys.5 \
+	doc/valanwm-menu.5 \
+	doc/valanwm-remote.1 \
+	doc/valanwm-generate_menu.1 \
+	doc/valanwm-update_configs.1 \
+	doc/valanwm-style.5 \
+	doc/valanwm.1 \
+	doc/startvalanwm.1
+
+dist_man_MANS = \
+	doc/valanrun.1 \
+	doc/valansetbg.1 \
+	doc/valansetroot.1 \
+	doc/valanwm-apps.5 \
+	doc/valanwm-keys.5 \
+	doc/valanwm-menu.5 \
+	doc/valanwm-remote.1 \
+	doc/valanwm-generate_menu.1 \
+	doc/valanwm-update_configs.1 \
+	doc/valanwm-style.5 \
+	doc/valanwm.1 \
+	doc/startvalanwm.1
+
+EXTRA_DIST += \
+	doc/CODESTYLE \
+	doc/valanrun.1.in \
+	doc/valansetbg.1.in \
+	doc/valansetroot.1.in \
+	doc/valanwm-apps.5.in \
+	doc/valanwm-keys.5.in \
+	doc/valanwm-menu.5.in \
+	doc/valanwm-remote.1.in \
+	doc/valanwm-generate_menu.1.in \
+	doc/valanwm-update_configs.1.in \
+	doc/valanwm-style.5.in \
+	doc/valanwm.1.in \
+	doc/startvalanwm.1.in
+
+doc/%: doc/%.in
+	$(MKDIR_P) doc
+	@regex_cmd@ -e "s,@pkgdatadir[@],$(pkgdatadir)," $^ > $@

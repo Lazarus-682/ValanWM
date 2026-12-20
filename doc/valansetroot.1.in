@@ -1,0 +1,288 @@
+
+.\" ValanSetRoot manual
+.\" Originally derived from Blackbox and Fluxbox
+.\" Previous manual by Curt Micol and Jim Ramsay
+.\" Updated for ValanWM, December 2026
+.TH VALANSETROOT 1 "December 2026" "ValanWM" "ValanWM Manual"
+.nh
+.ad l
+.SH NAME
+valansetroot \- render solid, patterned and gradient X11 backgrounds
+.SH SYNOPSIS
+.B valansetroot
+.RB [ \-display
+.IR display ]
+.BI \-solid " color"
+.PP
+.B valansetroot
+.RB [ \-display
+.IR display ]
+.BI \-mod " x y"
+.BI \-fg " color"
+.BI \-bg " color"
+.PP
+.B valansetroot
+.RB [ \-display
+.IR display ]
+.BI \-gradient " texture"
+.BI \-from " color"
+.BI \-to " color"
+.PP
+.B valansetroot
+.RB [ \-h | \-help | \-\-help ]
+.SH DESCRIPTION
+.B valansetroot
+is the native background rendering utility for ValanWM.
+It controls the appearance of the X11 root window using
+one of three rendering modes:
+.IP \(bu 4
+Solid color.
+.IP \(bu 4
+Two-color modula pattern.
+.IP \(bu 4
+Two-color gradient texture.
+.PP
+Unlike
+.BR valansetbg (1),
+this utility renders backgrounds directly using X11
+and does not require an external wallpaper setter.
+.PP
+Command-line arguments are validated before establishing
+a connection to the X11 server.
+Help information can therefore be displayed without
+a running X11 session.
+.PP
+The gradient rendering resources are initialized only
+when gradient mode is selected.
+.PP
+The utility publishes the resulting background pixmap
+using the conventional X11 root window properties,
+allowing compatible applications to access it.
+.SH OPTIONS
+Exactly one rendering mode must be selected.
+.TP
+.BI \-solid " color"
+Fill the root window with the specified color.
+.TP
+.BI \-mod " x y"
+Render a two-color modula pattern using the specified
+horizontal and vertical intervals.
+Values below one are treated as one.
+Both foreground and background colors must be specified.
+.TP
+.BI \-gradient " texture"
+Render a gradient using the specified texture type.
+Both starting and ending colors must be specified.
+See
+.B GRADIENT TEXTURES
+below.
+.TP
+.BI \-display " display"
+Connect to the specified X11 display instead of the
+display selected by the environment.
+.TP
+.BR \-fg ", " \-foreground
+.I color
+.br
+Specify the foreground color for a modula pattern.
+.TP
+.BR \-bg ", " \-background
+.I color
+.br
+Specify the background color for a modula pattern.
+.TP
+.BI \-from " color"
+Specify the starting color of a gradient.
+.TP
+.BI \-to " color"
+Specify the ending color of a gradient.
+.TP
+.BR \-h ", " \-help ", " \-\-help
+Display version and usage information without connecting
+to the X11 server.
+.SH LONG OPTIONS
+The following long option forms are also accepted:
+.PP
+.nf
+    \-\-display
+    \-\-solid
+    \-\-mod
+    \-\-gradient
+    \-\-foreground
+    \-\-background
+    \-\-from
+    \-\-to
+    \-\-help
+.fi
+.SH GRADIENT TEXTURES
+The following gradient texture types are supported:
+.TP
+.B horizontal
+Horizontal color transition.
+.TP
+.B vertical
+Vertical color transition.
+.TP
+.B diagonal
+Diagonal color transition.
+.TP
+.B crossdiagonal
+Cross-diagonal color transition.
+.TP
+.B pipecross
+Pipe-cross gradient texture.
+.TP
+.B elliptic
+Elliptical gradient texture.
+.TP
+.B rectangle
+Rectangular gradient texture.
+.TP
+.B pyramid
+Pyramid gradient texture.
+.SH COLORS
+Colors are specified using X11 color names or
+hexadecimal RGB values.
+.PP
+Examples:
+.PP
+.nf
+    black
+    white
+    navy
+    #171B20
+    #D4AF37
+    #375CD4
+.fi
+.PP
+Hexadecimal colors should be quoted when entered
+in a shell command.
+.PP
+If a requested color cannot be allocated, the renderer
+may substitute a default color.
+.SH X11 INTEGRATION
+The background pixmap is published through the following
+root window properties:
+.PP
+.nf
+    _XROOTPMAP_ID
+    ESETROOT_PMAP_ID
+.fi
+.PP
+Both properties contain a single pixmap identifier
+using the X11 PIXMAP type and 32-bit property format.
+.PP
+Existing properties are checked for successful retrieval,
+correct type, format and length before their values
+are used.
+.PP
+The conventional Esetroot cleanup mechanism is used
+when both existing properties identify the same
+nonzero resource.
+.PP
+The background pixmap is retained by the X11 server
+after the utility exits.
+.SH ENVIRONMENT
+.TP
+.B DISPLAY
+Specifies the default X11 display.
+This can be overridden using the
+.B \-display
+option.
+.SH EXIT STATUS
+.TP
+.B 0
+Successful operation or help display.
+.TP
+.B 1
+Invalid argument, missing required argument,
+connection failure or another handled error.
+.TP
+.B 2
+No rendering mode or more than one rendering mode
+was specified.
+.PP
+Error messages are written to the standard error stream.
+.SH EXAMPLES
+Set a solid dark background:
+.PP
+.nf
+    valansetroot \-solid '#171B20'
+.fi
+.PP
+Render a gold and dark modula pattern:
+.PP
+.nf
+    valansetroot \-mod 8 8 \e
+        \-fg '#D4AF37' \-bg '#171B20'
+.fi
+.PP
+Render a vertical gradient:
+.PP
+.nf
+    valansetroot \-gradient vertical \e
+        \-from '#171B20' \-to '#375CD4'
+.fi
+.PP
+Render an elliptic gradient:
+.PP
+.nf
+    valansetroot \-gradient elliptic \e
+        \-from '#D4AF37' \-to '#171B20'
+.fi
+.PP
+Set a background on a separate X11 display:
+.PP
+.nf
+    valansetroot \-display :2 \-solid black
+.fi
+.PP
+Display help without an X11 connection:
+.PP
+.nf
+    env \-u DISPLAY valansetroot \-\-help
+.fi
+.PP
+Set and remember a background using ValanSetBg:
+.PP
+.nf
+    valansetbg \-b \-solid '#171B20'
+.fi
+.SH LIMITATIONS
+.B valansetroot
+does not load wallpaper image files, manage cursor
+appearance or maintain wallpaper history.
+Use
+.BR valansetbg (1)
+for wallpaper management and background restoration.
+.PP
+Gradient rendering requires additional client-side
+image buffers.
+Memory requirements depend on the dimensions of
+the root window.
+.PP
+Validation of existing root window properties does not
+guarantee that the referenced X11 resource is still valid.
+.SH HISTORY
+The utility originated as bsetroot in the Blackbox
+window manager and was later carried over to Fluxbox
+as fbsetroot.
+.PP
+It was subsequently adapted for ValanWM as valansetroot,
+with improved argument validation, resource management,
+error handling and X11 property validation.
+.SH AUTHORS
+The original manual was modified by Curt "Asenchi" Micol
+<asenchi at asenchi.com> for Fluxbox.
+.PP
+Further updates and conversion to AsciiDoc for
+Fluxbox 1.1.2 were made by Jim Ramsay
+<i.am at jimramsay.com>.
+.PP
+Adapted and extended for ValanWM by Mikael \[u00D6]hlin.
+.SH SEE ALSO
+.BR valanwm (1),
+.BR valansetbg (1),
+.BR xsetroot (1),
+.BR xprop (1),
+.BR X (7)

@@ -1,0 +1,2782 @@
+'\" t
+.\"     Title: valanwm
+.\"    Author: Henrik Kinnunen <fluxgen@fluxbox.org>
+.\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
+.\"      Date: 08 February 2015
+.\"    Manual: ValanWM Manual
+.\"    Source: fluxbox.txt
+.\"  Language: English
+.\"
+.TH "VALANWM" "1" "December 2026" "ValanWM 17.0~alpha1.5" "ValanWM Manual"
+.\" -----------------------------------------------------------------
+.\" * Define some portability stuff
+.\" -----------------------------------------------------------------
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.\" http://bugs.debian.org/507673
+.\" http://lists.gnu.org/archive/html/groff/2009-02/msg00013.html
+.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ie \n(.g .ds Aq \(aq
+.el       .ds Aq '
+.\" -----------------------------------------------------------------
+.\" * set default formatting
+.\" -----------------------------------------------------------------
+.\" disable hyphenation
+.nh
+.\" disable justification (adjust text to left margin only)
+.ad l
+.\" -----------------------------------------------------------------
+.\" * MAIN CONTENT STARTS HERE *
+.\" -----------------------------------------------------------------
+.SH "NAME"
+valanwm \- a lightweight and configurable window manager for X11
+.SH "SYNOPSIS"
+.sp
+\fBvalanwm\fR [\-rc \fIrcfile\fR] [\-no\-slit] [\-no\-toolbar] [\-log \fIlogfile\fR] [\-display \fIdisplay\fR] [\-screen all|\fIscr\fR,\fIscr\fR\&...] [\-verbose] [\-sync]
+.sp
+\fBvalanwm\fR [\-v | \-version] | [\-h | \-help] | [\-i | \-info] | [\-list\-commands]
+.SH "DESCRIPTION"
+ValanWM is a lightweight and configurable window
+manager for the X Window System (X11).
+Derived from Fluxbox, it combines traditional window
+management with integrated desktop components.
+.PP
+ValanWM provides a compact desktop environment
+without requiring a separate desktop shell.
+Its distributed configuration includes a honeycomb
+for minimized windows, triangular workspace
+indicators and a toolbar with integrated desktop tools.
+.PP
+Windows can be identified by their assigned rainbow
+colors, which are preserved across compact window
+decorations, expanded external tabs and honeycomb cells.
+.PP
+The default toolbar includes ValanSigil, ValanDate,
+ValanNetwork, ValanAudio and ValanClock.
+These provide integrated help, calendar information,
+network status, audio controls and an analog clock.
+.PP
+The root menu provides access to installed applications
+through an integrated desktop application menu.
+Traditional configurable menus, the slit and system
+tray are also supported.
+.PP
+ValanWM supports window grouping, configurable
+window placement and horizontal and vertical
+window arrangement.
+.PP
+The appearance of the desktop can be customized
+using style files and style overlays.
+See
+.BR valanwm-style (5)
+for details.
+.PP
+Keyboard shortcuts and mouse actions can be
+customized through the keys file.
+See
+.BR valanwm-keys (5).
+.PP
+Application-specific window settings can be stored
+in the apps file and restored when applications
+are opened again.
+See
+.BR valanwm-apps (5).
+.PP
+ValanWM supports Extended Window Manager Hints
+(EWMH) and other X11 window management conventions
+for interoperability with applications.
+.SH "OPTIONS"
+.PP
+\fB\-display\fR \fIdisplay\fR
+.RS 4
+Start valanwm on the specified display\&. Programs started by valanwm will share the DISPLAY environment variable also\&.
+.RE
+.PP
+\fB\-h\fR, \fB\-help\fR
+.RS 4
+Display command line options\&.
+.RE
+.PP
+\fB\-i\fR, \fB\-info\fR
+.RS 4
+Display useful information concerning the defaults and compiled\-in options\&.
+.RE
+.PP
+\fB\-log\fR \fIlogfile\fR
+.RS 4
+Starting valanwm with this option will designate a file in which you want to log events to\&.
+.RE
+.PP
+\fB\-no\-slit\fR
+.RS 4
+Do not use the container for DockApps (aka the Slit)
+.RE
+.PP
+\fB\-no\-toolbar\fR
+.RS 4
+Do not use the toolbar
+.RE
+.PP
+\fB\-rc\fR \fIrcfile\fR
+.RS 4
+Use a different config file other than the default
+\fB~/\&.valanwm/init\fR\&.
+.RE
+.PP
+\fB\-v\fR, \fB\-version\fR
+.RS 4
+The version of valanwm installed\&.
+.RE
+.PP
+\fB\-screen\fR all|\fIscr\fR,\fIscr\fR\&...
+.RS 4
+Run on specified screens only or all (by default)\&.
+.RE
+.PP
+\fB\-verbose\fR
+.RS 4
+Print more information in process\&.
+.RE
+.PP
+\fB\-sync\fR
+.RS 4
+Synchronize with the X server for debugging\&.
+.RE
+.PP
+\fB\-list\-commands\fR
+.RS 4
+Lists all available internal commands\&.
+.RE
+.SH "STARTING VALANWM"
+.sp
+\fBvalanwm(1)\fR comes with a program called \fBstartvalanwm(1)\fR usually located wherever you installed valanwm\&. This script provides you with many options and variables that can be set when starting valanwm\&. To actually call valanwm and begin using it, you should place \(lqexec startvalanwm\(rq in your \fB~/\&.xinitrc\fR as the last executed command\&. This is assuming that the location of \fBvalanwm(1)\fR and \fBstartvalanwm(1)\fR are in your shell\(cqs $PATH\&. Also note that you may need to create the \fB~/\&.xinitrc\fR file or your setup may use \fB~/\&.xsession\fR instead, depending on your X setup\&. Some X login managers like \fBgdm(1)\fR or \fBkdm(1)\fR may simply provide a \(lqValanWM\(rq session for you without having to alter any settings\&.
+.sp
+By using valanwm \-i you\(cqll see the defaults used by \fBvalanwm(1)\fR\&. These are what valanwm looks for upon startup\&. In the list of \(lqDefaults:\(rq you\(cqll see a menu file location, this is where you can provide a system\-wide menu file for your users\&.
+.sp
+On exit or restart, valanwm will save user defaults in the file \fB~/\&.valanwm/init\fR\&. Resources in this file can also be edited by hand, see the \fBRESOURCES\fR section for more details\&. \fBvalanwm(1)\fR also has many tools to edit these; look through the main menu once valanwm has started to find different ways of managing your session\&.
+.SH "USING VALANWM"
+ValanWM is designed to provide a compact and
+resource-efficient working environment.
+Its desktop components are integrated directly
+into the window manager.
+.SS "Root Window (Main)"
+The distributed configuration presents a desktop
+with a honeycomb, workspace indicators and
+a compact toolbar.
+.PP
+The honeycomb provides access to minimized windows,
+while the workspace indicators provide direct
+workspace navigation.
+.PP
+Right-clicking an empty area of the desktop opens
+the Root Menu.
+Middle-clicking opens the Workspace Menu.
+The scroll wheel and mouse buttons 8 and 9
+provide additional workspace navigation.
+.PP
+See the VALANWM DESKTOP section for information
+about the integrated desktop components.
+.SS "Root Menu and Workspace Menu"
+.sp
+From the RootMenu you can launch applications and configure valanwm\&. The WorkspaceMenu shows all windows and on which workspaces they are\&. See section \fBMENUS\fR on how to customize these menus\&.
+.SS "Toolbar"
+.sp
+The toolbar supports both traditional tools and
+integrated ValanWM components.
+.PP
+The distributed configuration uses:
+.PP
+.nf
+valansigil, valandate, valannetwork,
+valanaudio, valanclock
+.fi
+.PP
+The following traditional tools are also available:
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBWorkspace Name\fR: Name of the current visible workspace
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBWorkspace Arrows\fR: Previous/Next Workspace
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBIconbar\fR: List of windows managed by valanwm
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBWindow Arrows\fR: Previous/Next Application Window
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBSystem Tray\fR: Area for applets
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBClock\fR: Date and Time
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBButton\&.<name>\fR: A generic button with customizable label and mouse actions
+.RE
+.sp
+The contents and behavior of the toolbar can be configured, see the \fBTOOLBAR\fR section for details\&.
+.SS "Slit"
+The slit provides a docking area for compatible
+dock applications.
+It is normally not visible until a dock application
+is added.
+.PP
+See the THE SLIT section for configuration
+and usage details.
+.SS "Layers"
+.sp
+valanwm manages the following layers (from highest to lowest):
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+Above Dock
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+Dock
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+Top
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+Normal
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+Bottom
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+Desktop
+.RE
+.sp
+Windows on a higher layer will always appear above those on a lower one\&. These layers can be used on application windows, the slit or the toolbar\&. You can assign applications to a certain layer by specifying it in the \(oqapps\(cq file or through the WindowMenu\&. We discuss the \(oqapps\(cq file in \fBvalanwm\-apps(5)\fR\&. We discuss the WindowMenu in the \fBMENUS\fR section\&. We discuss layers in more detail in the \fBLAYERS\fR section\&.
+.SS "Focus Model"
+.sp
+The window that has the focus is the one that receives key and mouse events\&. The focus model is selectable via the Configuration menu located in the root menu\&. We\(cqll discuss the different types of focus below in the \fBFOCUS MODEL\fR section\&.
+.SS "Windows"
+Windows can be moved by dragging their titlebar,
+external tab or window border with the left mouse button.
+.PP
+Holding Alt while dragging with the left mouse button
+moves a window from within its application area.
+Holding Alt while dragging with the right mouse button
+resizes the window from the nearest corner.
+.PP
+The bottom-left and bottom-right resize grips can
+also be used to resize a window.
+.PP
+Middle-clicking the titlebar lowers the window.
+Right-clicking the titlebar or external tab opens
+the Window Menu.
+.SS "Tabs"
+ValanWM supports grouping multiple application windows
+into a single tabbed window group.
+.PP
+Hold Control and drag the titlebar with the left
+mouse button to attach a window to another group.
+The permitted attachment area is controlled by
+.B session.tabsAttachArea.
+.PP
+External tabs are enabled in the distributed
+configuration and are positioned at the top-left
+of the window.
+.TP
+.B Left mouse button
+Raise the window, give it focus and activate the tab.
+.TP
+.B Left mouse button drag
+Move the window.
+.TP
+.B Right mouse button
+Open the Window Menu.
+.PP
+Automatic window grouping can be configured in
+the apps file.
+See
+.BR valanwm-apps (5)
+for details.
+.SS "Key Bindings"
+The following bindings are provided by the
+distributed ValanWM keys file.
+They can be customized as described in
+.BR valanwm-keys (5).
+.PP
+Alt normally corresponds to the X11 Mod1 modifier,
+while Super normally corresponds to Mod4.
+The actual modifier mapping depends on the
+keyboard configuration.
+.SS "Desktop Mouse Bindings"
+.TP
+.B Button 1
+Hide menus.
+.TP
+.B Button 2
+Open the Workspace Menu.
+.TP
+.B Button 3
+Open the Root Menu.
+.TP
+.B Button 4 or Button 8
+Switch to the previous workspace.
+.TP
+.B Button 5 or Button 9
+Switch to the next workspace.
+.SS "Window Mouse Bindings"
+.TP
+.B Alt + left button drag
+Raise, focus and move the window.
+.TP
+.B Alt + middle button
+Lower the window.
+.TP
+.B Alt + right button drag
+Raise, focus and resize the window.
+.TP
+.B Left button drag on window border
+Move the window.
+.TP
+.B Left button drag on resize grip
+Resize the window.
+.SS "Titlebar Mouse Bindings"
+.TP
+.B Left button
+Raise, focus and activate the window tab.
+.TP
+.B Left button drag
+Move the window.
+.TP
+.B Control + left button drag
+Attach the window to another tab group.
+.TP
+.B Double-click with left button
+Toggle window shading.
+.TP
+.B Middle button
+Lower the window.
+.TP
+.B Right button
+Open the Window Menu.
+.SS "Toolbar Mouse Bindings"
+.TP
+.B Scroll up
+Select the previous eligible window.
+.TP
+.B Scroll down
+Select the next eligible window.
+.PP
+Individual toolbar components may provide their
+own mouse actions.
+.SS "Application and Window Shortcuts"
+.TP
+.B Alt + F1
+Launch the terminal specified by FLUXBOX_TERMINAL.
+.TP
+.B Alt + F2
+Open the application launcher specified by FLUXBOX_RUN,
+normally
+.BR valanrun (1).
+.TP
+.B Alt + F4
+Close the current window.
+.TP
+.B Alt + F5
+Forcibly terminate the current window's X client.
+Unsaved application data may be lost.
+.TP
+.B Alt + F9
+Minimize the current window.
+.TP
+.B Alt + F10
+Toggle window maximization.
+.TP
+.B Alt + F11
+Toggle fullscreen mode.
+.TP
+.B Alt + Space
+Open the Window Menu.
+.TP
+.B Alt + Tab
+Select the next window group on the current workspace.
+.TP
+.B Alt + Shift + Tab
+Select the previous window group on the current workspace.
+.TP
+.B Super + Tab
+Select the next tab.
+.TP
+.B Super + Shift + Tab
+Select the previous tab.
+.TP
+.B Super + 1 through 9
+Select a numbered tab in the current window group.
+.TP
+.B Control + Alt + Delete
+Exit ValanWM.
+.SS "Window Arrangement"
+.TP
+.B Super + Shift + H
+Arrange windows horizontally.
+.TP
+.B Super + Shift + V
+Arrange windows vertically.
+.PP
+Horizontal arrangement places windows side by side
+in a single row.
+Vertical arrangement places windows above each other
+in a single column.
+.PP
+Arrangement operates on eligible windows in the
+current workspace using the work area of the
+current monitor.
+Desktop and dock windows are excluded.
+.PP
+Windows are assigned to grid cells according to
+their existing positions, favoring the largest
+proportional overlap with each cell.
+Distance from the cell center is used to resolve
+equal overlap scores.
+.PP
+Adjacent grid cells are separated by a nominal
+12-pixel gap.
+Window borders are included in the size calculation.
+Shaded windows are positioned above the normal
+window arrangement.
+.PP
+Additional arrangement commands and window matching
+patterns are described in
+.BR valanwm-keys (5).
+.SS "Workspace Shortcuts"
+.TP
+.B Control + Alt + Left or Right
+Switch to the previous or next workspace.
+.TP
+.B Super + Left or Right
+Send the current window to the previous or next
+workspace without following it.
+.TP
+.B Control + Super + Left or Right
+Send the current window to the previous or next
+workspace and follow it.
+.TP
+.B Control + F1 through F12
+Switch to the corresponding workspace.
+.TP
+.B Super + F1 through F12
+Send the current window to the corresponding workspace.
+.TP
+.B Control + Super + F1 through F12
+Send the current window to the corresponding workspace
+and follow it.
+.PP
+The distributed configuration provides four workspaces.
+Bindings for additional workspaces are provided for
+users who increase the number of workspaces.
+.SS "Multimedia Keys"
+The distributed keys file includes legacy ALSA volume
+bindings using
+.BR amixer (1).
+These bindings use X11 keycodes 176, 174 and 160
+for volume increase, volume decrease and mute.
+.PP
+The actual keycodes depend on the keyboard and
+can be inspected using
+.BR xev (1).
+These bindings are independent of ValanAudio.
+.SH "VALANWM DESKTOP"
+ValanWM extends the traditional Fluxbox window management
+environment with integrated desktop components.
+These components are designed to provide common desktop
+functions without requiring a separate desktop environment.
+.SS "Rainbow Window Identity"
+ValanWM assigns each newly created window frame
+a color from a sequence of twelve rainbow colors.
+The sequence repeats after the twelfth color.
+.PP
+In external tab mode, a visible window can display
+either a compact rainbow dot or its expanded
+external tab.
+The rainbow dot occupies a 12 by 12 pixel area.
+Its inner color identifies the window frame,
+while its outline uses the color six positions
+further along the palette.
+.PP
+.PP
+The external tab expands when the pointer enters
+a circular area with a radius of 31 pixels
+around the center of the rainbow dot.
+When the pointer leaves this area, the decoration
+returns to its compact state.
+.PP
+The pointer position is checked at intervals
+of 75 milliseconds.
+During window movement or resizing, the expanded
+tab remains visible regardless of pointer proximity.
+.PP
+The expanded external tab container uses the same
+assigned color in both focused and unfocused states.
+When X Shape support is available, a light-blue
+pointer accompanies the expanded tab.
+.PP
+When a window is minimized into the honeycomb,
+its assigned color is preserved inside the
+gold-bordered hexagonal cell.
+The application icon is displayed when available.
+If no application icon is available, the cell
+retains its assigned color without an icon.
+.PP
+This provides a consistent visual identity across
+the compact decoration, expanded external tab
+and minimized window representation.
+Colors are reused and are not unique window identifiers.
+.SS "ValanHoneycomb"
+The honeycomb provides twelve hexagonal cells for
+minimized application windows.
+It is integrated directly into the window manager and
+operates independently of the toolbar.
+.PP
+Minimized windows belonging to the current workspace
+are displayed together with eligible sticky windows.
+Clicking an occupied cell with the left mouse button
+restores the corresponding window.
+.SS "Workspace Triangles"
+The triangular workspace indicators provide direct
+access to workspaces.
+.TP
+.B Left mouse button
+Switch to the selected workspace.
+.TP
+.B Scroll up
+Switch to the previous workspace.
+.TP
+.B Scroll down
+Switch to the next workspace.
+.SS "ValanClock"
+The
+.B valanclock
+toolbar component displays an analog clock.
+Its appearance can be customized independently of
+the traditional digital clock.
+The clock theme resources use the
+.B valan.clock.
+prefix.
+.SS "ValanDate and ValanCalendar"
+The
+.B valandate
+toolbar component displays calendar information.
+Clicking it with the left mouse button opens or
+closes the integrated calendar.
+.PP
+The calendar provides Swedish calendar information,
+ISO week numbers, holidays, name days, lunar phases
+and personal notes.
+.TP
+.B Scroll up
+Display the previous month.
+.TP
+.B Scroll down
+Display the next month.
+.TP
+.B Right mouse button
+Close the calendar.
+.TP
+.B Month navigation controls
+Click the left or right navigation control in the
+calendar heading to change the displayed month.
+.PP
+Calendar colors, fonts, lunar phase indicators and
+note markers can be customized using the
+.B valan.calendar.
+theme resources.
+.SS "ValanNetwork"
+The
+.B valannetwork
+toolbar component displays network connection status.
+.SS "ValanAudio"
+The
+.B valanaudio
+toolbar component provides integrated audio controls.
+.TP
+.B Left mouse button
+Toggle audio mute.
+.TP
+.B Right mouse button
+Open the audio control menu.
+.TP
+.B Scroll up
+Increase the volume.
+.TP
+.B Scroll down
+Decrease the volume.
+.PP
+The audio menu allows the user to select available
+audio output devices.
+.SS "ValanSigil"
+The
+.B valansigil
+toolbar component provides access to the integrated
+ValanWM Quick Help menu.
+.PP
+Click the symbol with the left mouse button to open
+the help menu.
+The menu has its own theme resources using the
+.B valan.help.
+prefix.
+.PP
+For information about customizing the appearance of
+these components, see
+.BR valanwm-style (5).
+.SS "Automatic Toolbar Length"
+ValanWM supports automatic toolbar sizing in both
+horizontal and vertical orientations.
+.PP
+Set the following resource to enable automatic sizing:
+.PP
+.nf
+session.screen0.toolbar.widthPercent: 0
+.fi
+.PP
+The toolbar calculates its required length from the
+active components, their preferred dimensions,
+borders and spacing.
+The calculated length is limited by the available
+screen geometry.
+.PP
+If an active component requires relative sizing,
+the toolbar uses the full available length.
+Otherwise, the toolbar adjusts its length to fit
+its active components.
+.PP
+Positive percentage values select a proportional
+toolbar length instead of automatic sizing.
+.SS "Default ValanWM Toolbar"
+The distributed ValanWM configuration uses the
+following toolbar components:
+.PP
+.nf
+valansigil, valandate, valannetwork,
+valanaudio, valanclock
+.fi
+.PP
+These components can be combined with the traditional
+toolbar tools using the
+.B session.screen0.toolbar.tools
+resource.
+.SS "Application Menu"
+ValanWM provides an integrated application menu
+based on installed desktop application entries.
+The menu is populated using the GLib GIO application
+information interface.
+.PP
+The following entry enables the application menu
+in a ValanWM menu file:
+.PP
+.nf
+[applications]
+.fi
+.PP
+An optional label can be supplied:
+.PP
+.nf
+[applications] (All Applications)
+.fi
+.PP
+Applications that should not be displayed according
+to GIO visibility rules are excluded.
+Applications without a display name are also excluded.
+.PP
+Applications are assigned to the first matching
+category in the following order:
+.IP \(bu 4
+Graphics
+.IP \(bu 4
+Internet
+.IP \(bu 4
+Office
+.IP \(bu 4
+Sound & Video
+.IP \(bu 4
+Games
+.IP \(bu 4
+System
+.IP \(bu 4
+Development
+.IP \(bu 4
+Education & Science
+.IP \(bu 4
+Accessories
+.IP \(bu 4
+Other
+.PP
+Applications without a matching category are placed
+under Other.
+Empty categories are omitted.
+Application names are sorted using locale-aware
+UTF-8 collation.
+.PP
+Applications are launched through GIO with the
+DISPLAY environment variable set for the X11
+display and screen associated with the menu.
+.PP
+The application menu is populated when the menu
+is constructed and does not require an external
+menu generation utility.
+.SH "MENUS"
+.sp
+valanwm provides a popup menu facility that is used by a few different types of native menus\&.
+.sp
+When a menu is open, you can click on items with the mouse to activate them\&. Some special menu items react slightly differently depending on the mouse button you use, but normally you will want to use a left\-click (button 1)\&.
+.sp
+You can also use the the keyboard arrow key to navigate, or even type the first few letters of the item\(cqs label to select it, and \(lqenter\(rq to activate the item\&.
+.sp
+Normally activating a menu item should close the menu\&. You can also right\-click the title are of a menu or press \(lqesc\(rq to close it without activating an item\&.
+.SS "Root Menu"
+.sp
+The root menu is where you can launch commonly\-used applications and change different aspects of valanwm by simply clicking on a menu item\&. By default it is opened by a right\-click on the empty area of the desktop\&.
+.sp
+The contents of this menu can be configured, see \fBvalanwm\-menu(5)\fR for details\&.
+.sp
+The default menu, which is created by the \(lqvalanwm\-generate_menu\(rq command, contains menus for installed applications, as well as a special \(lqValanWM menu\(rq item with the items detailed below:
+.PP
+\fBConfigure\fR
+.RS 4
+The next level under this menu is where you can set certain resources and really begin to customize the look and feel of your desktop\&. See the
+\fBConfigure Menu\fR
+section below for more details\&.
+.RE
+.PP
+\fBSystem Styles\fR
+.RS 4
+This is where the standard styles are listed\&. You can select one of these by clicking on it, and it will be applied immediately\&. System styles are located in
+\fB@pkgdatadir@/styles/\fR
+upon a default install\&. Remember that you can confirm this with valanwm \-i\&.
+.PP
+\fBUser Styles\fR
+.RS 4
+This is where your custom styles are listed\&. It will list any styles from
+\fB~/\&.valanwm/styles/\fR, which may be styles you grab from the Internet, or your own custom styles, provided you follow the standards described in
+\fBvalanwm\-style(5)\fR\&.
+.RE
+.PP
+\fBWorkspace List\fR
+.RS 4
+This is the same as the
+\fBWorkspace Menu\fR
+detailed below\&.
+.RE
+.PP
+\fBTools\fR
+.RS 4
+Listed here are different tools that you can use\&. You can rename your workspace, run programs from a command line or regenerate your menu\&.
+.RE
+.PP
+\fBWindow Managers\fR
+.RS 4
+Allows you to switch your window manager\&. (Only listed if you have other window managers/desktop environments installed\&.)
+.RE
+.PP
+\fBLock Screen\fR
+.RS 4
+Locks the screen, if a suitable locking program has been detected\&.
+.RE
+.PP
+\fBValanWM Command\fR
+.RS 4
+A little Commandline will popup where you can enter a valanwm command\&. These commands are the same as those detailed in
+\fBvalanwm\-keys(5)\fR\&.
+.RE
+.PP
+\fBReload config\fR
+.RS 4
+Use this to reload the valanwm configuration files\&. You must do this after editing the \(oqkeys\(cq file, \(oqinit\(cq file, or the current style\&.
+.RE
+.PP
+\fBRestart\fR
+.RS 4
+Restart the whole darn thing\&. This starts a completely new valanwm process, rereads files and redraws all graphical elements\&. Running applications will remain open, however, and restored to the same workspaces they were previously in once valanwm returns\&.
+.RE
+.PP
+\fBExit\fR
+.RS 4
+Exits valanwm, which in turn either shuts down the X Window server or returns you to the graphical login screen\&.
+.RE
+.RE
+.SS "Configuration Menu"
+.sp
+This menu offers the opportunity to set up valanwm\&. It contains many options which can be altered manually in the \(oqinit\(cq file, but this is an easier and faster way to change the most common settings\&.
+.sp
+All changes take effect immediately\&.
+.PP
+\fBFocus Model\fR
+.RS 4
+Lets you configure the window focus model\&. For details, see
+\fBFOCUS MODEL\fR, below\&.
+.RE
+.PP
+\fBMaximize Options\fR
+.RS 4
+Lets you configure what happens when you maximize a window\&. The four options are:
+.PP
+\fBFull Maximization\fR:
+.RS 4
+Normally, a maximized window will not overlap the toolbar, slit, or any docked windows (like panels)\&. Enabling this option allows maximized windows to be as large as the actual screen resolution\&.
+.RE
+.PP
+\fBIgnore Resize Increment\fR:
+.RS 4
+Normally, terminal windows specify a \(lqresize increment\(rq which mean valanwm will only resize the window to an even multiple of the character size\&. Enabling this option will ignore this specification when maximizing\&.
+.RE
+.PP
+\fBDisable Moving\fR / \fBDisable Resizing\fR:
+.RS 4
+Normally, maximized windows can still be moved and resized\&. Enabling these options prevents these behaviour\&.
+.RE
+.RE
+.PP
+\fBTab Options\fR
+.RS 4
+Lets you configure the properties of tabs\&. Detailed in
+\fBTAB OPTIONS\fR, below\&.
+.RE
+.PP
+\fBSlit\fR
+.RS 4
+This menu can also be found by right\-clicking the slit (if visible)\&. Find more information about this menu\(cqs options in the
+\fBSlit Menu\fR
+section, below\&.
+.RE
+.PP
+\fBToolbar\fR
+.RS 4
+This menu can also be found by right\-clicking any non\-icon part of the toolbar\&. Find more information about this menu\(cqs options in the
+\fBToolbar Menu\fR
+section, below\&.
+.RE
+.PP
+\fBTransparency\fR
+.RS 4
+This sets the default transparency for a focused windows, unfocused window and the menu\&. Use the left mouse button to decrease and the right mouse button to increase the value\&. 0 is invisible, 255 is not transparent at all\&.
+.sp
+The transparency of individual application windows can be overridden in the \(oqapps\(cq file (\fBvalanwm\-apps(5)\fR)\&.
+.sp
+valanwm uses true transparency while a compositing manager (e\&.g\&. picom) is running, and falls back to pseudo\-transparency when none is\&. It notices a compositor starting or stopping and switches on the fly\&. The
+\fBForce Pseudo Transparency\fR
+option will force valanwm to ignore the compositor and use pseudo\-transparency instead of true transparency\&. Note: When pseudo\-transparency is on, the transparency values here only affect titlebars, not window contents\&.
+.RE
+.PP
+\fBOpaque Window Moving\fR
+.RS 4
+If enabled, you will see the window content while dragging it\&. Otherwise only an outline of the window will be shown\&.
+.RE
+.PP
+\fBOpaque Window Resizing\fR
+.RS 4
+If enabled, you will see the window content while resizing it\&. Otherwise only an outline of the window will be shown\&.
+.RE
+.PP
+\fBWorkspace Warping\fR
+.RS 4
+If enabled, you can drag windows from one workspace to another\&. There are parameters to set independently whether this warping happens horizontally and/or vertically, and in each direction you can set the number of workspaces to jump when warping (to allow for a virtual rectangular grid of workspaces)\&. When warping, lower\-numbered workspaces are above/to the left, and higher\-numbered workspaces below/to the right\&.
+.RE
+.SS "Window Menu"
+.sp
+The Window menu is displayed when you right click on the titlebar of a window\&.
+.sp
+To customize this menu, see the \fBWINDOW MENU\fR section of \fBvalanwm\-menu(5)\fR\&.
+.sp
+By default, this menu contains:
+.PP
+\fBShade\fR
+.RS 4
+Shade the window (display the titlebar only)\&.
+.RE
+.PP
+\fBStick\fR
+.RS 4
+(Un)Stick window\&. A \(oqstuck\(cq window will always be displayed on all workspaces\&.
+.RE
+.PP
+\fBSend To\&...\fR
+.RS 4
+Send window to another workspace\&. When you select the workspace with a middle click, valanwm will send you along with the application to the selected workspace\&.
+.RE
+.PP
+\fBMaximize\fR
+.RS 4
+(Un)Maximize window\&. Depending on your toolbar and slit configuration, maximize may cover them\&. You can use the different mouse buttons for different aspects of maximize function\&.
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+Button 1 (Un)Maximize as normal\&.
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+Button 2 (Un)Maximize window vertically\&.
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+Button 3 (Un)Maximize window horizontally\&.
+.RE
+.RE
+.PP
+\fBIconify\fR
+.RS 4
+Iconify (or minimize) a window\&. The \(oqicon\(cq can be found in the Icons submenu of the workspace menu as well as in the toolbar (if a Toolbar mode showing Icons is selected)\&.
+.RE
+.PP
+\fBRaise\fR
+.RS 4
+Raise the window above all others in the same layer\&.
+.RE
+.PP
+\fBLower\fR
+.RS 4
+Lower the window below all others in the same layer\&.
+.RE
+.PP
+\fBLayer\&...\fR
+.RS 4
+Change the layer of this window\&. See
+\fBLAYERS\fR
+for more details\&.
+.RE
+.PP
+\fBTransparency\fR
+.RS 4
+Change this window\(cqs transparency, overriding the defaults from the
+\fBConfiguration Menu\fR\&.
+.RE
+.PP
+\fBRemember\&...\fR
+.RS 4
+Specify which window settings should be stored in the \(oqapps\(cq file and resumed the next time this window is opened\&.
+.sp
+Specifically the setting you may store are:
+.PP
+\fBWorkpace:\fR
+.RS 4
+Open this in the same workspace as where the window currently resides\&.
+.RE
+.PP
+\fBJump to workspace:\fR
+.RS 4
+When
+\fBWorkspace\fR
+is selected, valanwm will jump to the appropriate workspace when this window is opened there\&. If not selected, the window will open in the background\&.
+.RE
+.PP
+\fBHead\fR:
+.RS 4
+For xinerama users only, start this window on the current head (or screen)\&.
+.RE
+.PP
+\fBDimensions\fR:
+.RS 4
+Record the current window height and width\&.
+.RE
+.PP
+\fBPosition\fR:
+.RS 4
+Record the current X and Y coordinates of the window\&.
+.RE
+.PP
+\fBSticky\fR:
+.RS 4
+Record whether the window is on all desktops, or not\&.
+.RE
+.PP
+\fBDecorations\fR:
+.RS 4
+Record the current set of decorations (title bar, grips, tabs, etc) on the window\&.
+.RE
+.PP
+\fBShaded\fR:
+.RS 4
+Record whether the window is shaded (or rolled\-up) or not\&.
+.RE
+.PP
+\fBMinimized\fR:
+.RS 4
+Record whether the window is iconified (or minimized) or not\&.
+.RE
+.PP
+\fBMaximized\fR:
+.RS 4
+Record whether the window is maximized or not\&.
+.RE
+.PP
+\fBFullscreen\fR:
+.RS 4
+Record whether the window is in fullscreen mode or not\&.
+.RE
+.PP
+\fBTransparency\fR:
+.RS 4
+Record the current
+\fBTransparency\fR
+settings\&.
+.RE
+.PP
+\fBLayer\fR:
+.RS 4
+Record the current layer\&.
+.RE
+.PP
+\fBSave on close\fR:
+.RS 4
+If selected, any of the above items which are also selected will be updated with the window\(cqs current values as it is closed\&.
+.RE
+.sp
+These are is covered in more detail in
+\fBvalanwm\-apps(5)\fR\&.
+.RE
+.PP
+\fBClose\fR
+.RS 4
+Close the application softly\&.
+.RE
+.PP
+\fBKill\fR
+.RS 4
+Kill the window\(cqs parent process, like
+\fBxkill(1)\fR\&.
+.RE
+.SS "Workspace Menu"
+.sp
+The workspace menu can be found, by default, by middle\-clicking on the background\&. This menu contains entries to explore the currently defined workspaces, windows, and add/remove/rename workspaces\&.
+.PP
+\fBIcons\fR
+.RS 4
+This menu shows any iconified (or, minimized) windows\&. Clicking on a window in this menu will raise it on the current workspace\&.
+.RE
+.PP
+\fIWorkspaces\fR
+.RS 4
+The next section provides one submenu per workspace\&. Middle\-clicking on a workspace name will take you to that workspace\&. The submenu contains a list of all open windows on that workspace\&. Clicking on a window name will take you to that window and raise it, changing the active workspace if necessary\&.
+.RE
+.PP
+\fBNew Workspace\fR
+.RS 4
+This entry adds a new workspace to the end of the list of current workspaces\&.
+.RE
+.PP
+\fBEdit current workspace name\fR
+.RS 4
+Pops up a dialog to enter a new name for the current workspace\&.
+.RE
+.PP
+\fBRemove Last\fR
+.RS 4
+Remove the last workspace in the list\&. Any windows currently open there will be sent to the next\-to\-last workspace\&.
+.RE
+.SH "TOOLBAR"
+.sp
+The toolbar is a small area to display information like a clock, workspace name, a system tray or a taskbar (iconbar) that can contain the running programs\&. The color, look, font etc\&. is defined in the \fBSTYLE\fR\&.
+.sp
+The tools in the toolbar can be enabled/disabled in the \(oqinit\(cq file with the \fBsession\&.screen0\&.toolbar\&.tools\fR resource\&. See the \fBRESOURCES\fR section for details on how to alter this value\&.
+.sp
+The possible tools are:
+.PP
+\fBClock\fR
+.RS 4
+This will show an area to display a clock and the date according to the format specification listed in "man strtftime"
+.RE
+.PP
+\fBButton\&.<name>\fR
+.RS 4
+This displays a clickable label with custom text\&.
+.RE
+.PP
+\fBIconbar\fR
+.RS 4
+This is the area that contains all windows (all running applications, all minimized windows or maybe no window, all depending on the Toolbar Settings)\&.
+.RE
+.PP
+\fBSystemtray\fR
+.RS 4
+The Systemtray can hold applications that are made to use it\&.
+.RE
+.PP
+\fBWorkspaceName\fR
+.RS 4
+This displays the name of the current workspace\&. Also, one is able to switch to the workspace left of the current one with a left click and to the workspace right of the current one with a right click\&.
+.RE
+.PP
+\fBPrevWorkspace\fR
+.RS 4
+This displays an arrow that allows one to switch to the workspace left of the current one\&.
+.RE
+.PP
+\fBNextWorkspace\fR
+.RS 4
+This displays an arrow that allows one to switch to the workspace right of the current one\&.
+.RE
+.PP
+\fBPrevWindow\fR
+.RS 4
+This displays an arrow that switches focus to the previous visible window on the current workspace\&.
+.RE
+.PP
+\fBNextWindow\fR
+.RS 4
+This displays an arrow that switches focus to the next visible window on the current workspace\&.
+.RE
+.sp
+Other aspects of the toolbar can be configured in two ways: through the toolbar menu, which is accessible in the Configuration part of the RootMenu or with a middle click on the edge the toolbar, or by editing the init file (see the \fBRESOURCES\fR section for more information about that)\&.
+.SS "Toolbar Menu"
+.sp
+This menu can be opened by right\-clicking on the toolbar (though not on a window\(cqs name in the iconbar), or from the \fBConfiguration Menu\fR\&.
+.sp
+All changes take effect immediately\&. Here are the settings:
+.PP
+\fBVisible\fR
+.RS 4
+Sets the toolbar either to visible or invisible\&.
+.RE
+.PP
+\fBAuto hide\fR
+.RS 4
+If this is enabled the toolbar will disappear after a defined time when the mouse pointer leaves the toolbar\&. It will slide in when the cursor hits the remaining edge of the toolbar\&. See the
+\fBsession\&.autoRaiseDelay\fR
+resource for the delay time\&.
+.RE
+.PP
+\fBAuto raise\fR
+.RS 4
+If this is enabled the toolbar will elevate after a defined time when the mouse pointer enters the it\&. It will fall back when the cursor leaves the toolbar\&. See the
+\fBsession\&.autoRaiseDelay\fR
+resource for the delay time\&.
+.RE
+.PP
+\fBToolbar width percentage\fR
+.RS 4
+Sets the width of the toolbar in a percentage of your total screen size\&. Use the left mouse button to decrease and the right mouse\-button to increase the value\&. The value can be from 1\-100\&.
+.RE
+.PP
+\fBMaximize Over\fR
+.RS 4
+Enabling this option will allow windows to maximize over the toolbar\&. With this switched on they will only expand to the edge of the bar\&. This option may be overridden by the \(lqFull Maximization\(rq from the
+\fBConfiguration Menu\fR\&. If that option is enabled, this option will have no effect\&.\&.
+.RE
+.PP
+\fBLayer\&...\fR
+.RS 4
+This sets the layer on which the toolbar is set\&. With this you can set the toolbar to "Always on top"\&.
+.RE
+.PP
+\fBPlacement\fR
+.RS 4
+Sets the toolbar to any edge of the screen, either centered or aligned with a corner\&.
+.RE
+.PP
+\fBAlpha\fR
+.RS 4
+This sets the alpha value for the toolbar\&. Use the left mouse button to decrease and the right mouse button to increase the value\&. 0 is invisible, 255 is not transparent at all\&.
+.RE
+.PP
+\fBIconbar Mode\fR
+.RS 4
+Specifies various modes of the iconbar\(cqs operation\&.
+.sp
+The first section outlines what types of windows will be shown in the iconbar:
+.PP
+\fBNone\fR:
+.RS 4
+Will not show any windows
+.RE
+.PP
+\fBIcons\fR:
+.RS 4
+Shows windows from all workspaces that are iconified (or, minimized)
+.RE
+.PP
+\fBNoIcons\fR:
+.RS 4
+Shows windows from all workspaces that are not iconified
+.RE
+.PP
+\fBWorkspaceIcons\fR:
+.RS 4
+Shows windows from the current workspace that are iconified
+.RE
+.PP
+\fBWorkspaceNoIcons\fR:
+.RS 4
+Shows windows from the current workspace that are not iconified
+.RE
+.PP
+\fBWorkspace\fR:
+.RS 4
+Shows all windows (iconified or not) from the current workspace
+.RE
+.PP
+\fBAll Windows\fR:
+.RS 4
+Shows all windows (iconified or not) from all workspaces
+.RE
+.sp
+The next section specifies the alignment of the window names shown in the iconbar\&. The width is specified via the
+\fBsession\&.screen0\&.iconbar\&.iconWidth\fR
+resource:
+.PP
+\fBLeft\fR:
+.RS 4
+All icons will be left\-aligned with the width set in the \(oqinit\(cq file
+.RE
+.PP
+\fBRelative\fR:
+.RS 4
+All icons will be sized evenly to fill the iconbar completely
+.RE
+.PP
+\fBRelativeSmart\fR:
+.RS 4
+All icons will initially be sized evenly, but icons with long titles will be larger
+.RE
+.PP
+\fBRight\fR:
+.RS 4
+All icons will be right\-aligned with the width set in the \(oqinit\(cq file
+.RE
+.sp
+The last option in this submenu is:
+.PP
+\fBShow Pictures\fR:
+.RS 4
+If enabled the iconbar will show the application\(cqs icon (if provided by the application)
+.RE
+.RE
+.PP
+\fBClock\fR
+.RS 4
+Lets you switch between the 00:00am \- 11:59pm and 00:00 \- 23:59 notation
+.RE
+.PP
+\fBEdit Clock Format\fR
+.RS 4
+clicking this entry will pop up a dialog window in which the clock format can be set according to
+\fIman strftime\fR
+(or
+\fIman date\fR)\&.
+.RE
+.SH "FOCUS MODEL"
+.sp
+The Focus Model defines how windows gain focus (i\&.e\&. become the active window, which receives keyboard and mouse events)\&. The focus model can be changed in the configuration menu (usually located under \fIValanWM menu\fR in the Root Menu\&.
+.sp
+There are two main aspects of the focus model: how windows gain focus and how tabs gain focus\&. Each of these has two options: focus follows mouse and click to focus\&. Focus follows mouse means that windows will gain focus when the mouse hovers over them\&. Click to focus means that windows will gain focus when the mouse clicks on them\&.
+.sp
+Thus, there are four main options when choosing a focus model\&. You should choose one of the first two and one of the last two\&. They are:
+.PP
+\fBClick To Focus\fR
+.RS 4
+Click to focus windows\&.
+.RE
+.PP
+\fBMouse Focus\fR
+.RS 4
+Window focus follows mouse\&.
+.RE
+.PP
+\fBMouse Focus (Strict)\fR
+.RS 4
+Like Mouse Focus, but no mouse movement is required, ie\&. the window is also focused if it moves below the mouse, eg\&. because it shows up or you change the virtual desktop\&.
+.RE
+.PP
+\fBClickTabFocus\fR
+.RS 4
+Click to focus tabs\&.
+.RE
+.PP
+\fBMouseTabFocus\fR
+.RS 4
+Tab focus follows mouse\&.
+.RE
+.sp
+There are three more settings in the \(lqFocus Model\(rq menu:
+.PP
+\fBFocus New Windows\fR
+.RS 4
+If enabled, a new window will grab X focus as soon as it is opened\&.
+.PP
+\fBAuto Raise\fR
+.RS 4
+If enabled, focusing on a new window will automatically raise that window above all others within its layer\&. When disabled, you must explicitly raise a focused window using the window menu, keybinding, or
+\fBClick Raises\fR\&.
+.RE
+.PP
+\fBClick Raises\fR
+.RS 4
+If enabled, clicking anywhere on a window will raise it above all others within its layer\&.
+.RE
+.RE
+.SH "TAB OPTIONS"
+.sp
+This section of valanwm configuration menu lets you configure many features of tabs\&. Inside of it there are three main options:
+.PP
+\fBPlacement\fR
+.RS 4
+You can choose where the external tabs will be positioned relative to the window\&. For these options to work,
+\fITabs in Titlebar\fR
+must be off\&.
+.RE
+.PP
+\fBTabs in Titlebar\fR
+.RS 4
+When this option is on, tabs are fixed in window titlebar and the width varies according to the amount of windows grouped\&.
+.RE
+.PP
+\fBMaximize Over\fR
+.RS 4
+When this option is on, maximizing a window will disregard the size and location of external tabs, which means they may be pushed out of the screen entirely\&.
+.RE
+.PP
+\fBExternal Tab Width\fR
+.RS 4
+This specifies in pixels the width of external tabs\&.
+.RE
+.SH "STYLES"
+.sp
+valanwm enables you to use specialized files that contain \fBX(1)\fR resources to specify colors, textures, pixmaps and fonts, and thus the overall look of your window borders, menus and the toolbar\&.
+.sp
+The default installation of valanwm provides some of these style files\&. See \fBvalanwm\-style(5)\fR to accommodate the growing number of style components\&.
+.SS "Style Overlay"
+.sp
+In addition to the style file, the overlay file, whose location is specified by \fBsession\&.styleOverlay\fR (default: \fB~/\&.valanwm/overlay\fR) can be used to set style resources that override all styles\&. For more information about which parts of valanwm can be controlled by the overlay file, see \fBvalanwm\-style(5)\fR\&.
+.SH "THE SLIT"
+.sp
+The slit is a special valanwm window frame that can contain dockable applications, such as \(lqbbtools\(rq or \(lqwindow maker dockapps\(rq\&.
+.sp
+When applications are run in the slit they have no window borders of their own; instead they are framed in the slit, and they are always visible in the current workspace\&.
+.sp
+Most dockable applications use the \-w option to run in the slit\&. For example, you could put in your \fB~/\&.valanwm/startup\fR:
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+bbmail \-w &
+bbpager \-w &
+wmdrawer &
+exec valanwm
+.fi
+.if n \{\
+.RE
+.\}
+.sp
+To use the slit you must have it compiled into valanwm\&. This is the default setting\&.
+.SS "Slit Menu"
+.sp
+This menu can be opened by right\-clicking on the slit (though not on an application running within the slit), or from the \fBConfiguration Menu\fR\&.
+.sp
+All changes take effect immediately\&. Here are the settings:
+.PP
+\fBPlacement\fR
+.RS 4
+This lets you set the position of the slit\&.
+.RE
+.PP
+\fBLayer\fR
+.RS 4
+See
+\fBLAYERS\fR
+for details on the layer order\&.
+.RE
+.PP
+\fBAuto hide\fR
+.RS 4
+If this is enabled the slit will disappear after a defined time when the mouse pointer leaves the slit\&. It will slide in when the cursor hits the remaining edge of the slit\&. See the
+\fBsession\&.autoRaiseDelay\fR
+resource for the delay time\&.
+.RE
+.PP
+\fBAuto raise\fR
+.RS 4
+If this is enabled the slit will elevate after a defined time when the mouse pointer enters the it\&. It will fall back when the cursor leaves the slit\&. See the
+\fBsession\&.autoRaiseDelay\fR
+resource for the delay time\&.
+.RE
+.PP
+\fBMaximize Over\fR
+.RS 4
+Enabling this option will allow windows to maximizing over the slit\&. With this switched off they will only expand to the edge of the slit\&. This option may be overridden by the \(lqFull Maximization\(rq from the
+\fBConfiguration Menu\fR\&. If that option is enabled, this option will have no effect\&.\&.
+.RE
+.PP
+\fBAlpha\fR
+.RS 4
+This sets the alpha value for the slit\&. Use the left mouse button to decrease and the right mouse button to increase the value\&. 0 is invisible, 255 is not transparent at all\&.
+.RE
+.PP
+\fBClients\fR
+.RS 4
+This submenu lets you reorder the the applications running in the slit\&. You are able to hide apps from the slit by unselecting them in the list showing\&. This will not kill the app\&. You can make them re\-appear by selecting them in the list\&. The "Save SlitList" option saves the new order to you slitlist located in
+\fB~/\&.valanwm/slitlist\fR\&. See the next section for details\&.
+.RE
+.SS "Slitlist File"
+.sp
+valanwm\(cqs slitlist file is available for those that use dockapps in the slit\&. This file helps valanwm keep track of the \fBorder\fR of the dockapps when in the slit\&. The file is generally located at \fB~/\&.valanwm/slitlist\fR\&.
+.sp
+A simple procedure for getting the slit sequences the way you like it is: 1\&. Run valanwm with no pre\-loaded dockapps 2\&. Run dockapps individually in the order you want them 3\&. Add dockapps to your \fBstartvalanwm(1)\fR script
+.sp
+This sequence will be saved by default to \fB~/\&.valanwm/slitlist\fR and will be remembered for future instances of valanwm\&.
+.sp
+Users are free to manually edit the slitlist file\&. It is a simple list of window names, as given by \fBxprop(1)\fR, one per dockapp\&. Similar to the init file it should not be edited while valanwm is running\&. Otherwise changes may get overwritten\&.
+.sp
+The user also has the option of choosing a different path for the slitlist file, by setting the \fBsession\&.slitlistFile\fR resource\&.
+.SH "LAYERS"
+.sp
+Layers affect the way that windows will overlap each other on the screen\&. Windows on a higher layer will always appear above those on a lower one, whether they are focused or not\&. ValanWM uses 13 layers, starting from 1 (highest)\&.
+.sp
+There are two ways to assign a window to a different layer\&. When the window is open, you may select the layer in the \(oqLayer \&...\(cq submenu of the window menu\&. The menu gives six choices for the layer, which valanwm manages by name\&. The names are (from highest to lowest layer):
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+2 \- Above Dock
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+4 \- Dock
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+6 \- Top
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+8 \- Normal
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+10 \- Bottom
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+12 \- Desktop
+.RE
+.sp
+The other way to set the layer for a window is through the \(oqapps\(cq file\&. This method is described in \fBvalanwm\-apps(5)\fR\&.
+.SH "RESOURCES"
+.PP
+The default values documented in this section refer to
+the distributed ValanWM configuration.
+Internal fallback values may differ when a resource
+is missing from the configuration file.
+.sp
+Usually the \fB~/\&.valanwm/init\fR resource file is created and maintained by valanwm itself\&. You can use the \fBConfigure Menu\fR, mentioned above, to set most of these options\&. However, we\(cqll cover all of the resource options that are available to the user\&. If you edit this file while valanwm is running, you must \(lqreconfigure\(rq to reload the resource options\&.
+.sp
+When running valanwm in a multiple\-screen environment the screen0 key can also be screen1, screen2, to customize the behavior of valanwm on each desktop accordingly\&. Here are the resources that are currently available:
+.PP
+\fBsession\&.screen0\&.window\&.{focus|unfocus}\&.alpha\fR: \fIinteger\fR
+.RS 4
+These resources are available to the user to set different levels of transparency for different components of valanwm\&. Each one accepts a value between 0\-255, 255 being opaque and 0 being completely transparent\&.
+.sp
+Focus default:
+\fB255\fR
+.sp
+Unfocus default:
+\fB124\fR
+.RE
+.PP
+\fBsession\&.screen0\&.{slit|toolbar}\&.autoHide\fR: \fIboolean\fR
+.RS 4
+The autoHide resources allow the user to set the behavior of the toolbar and slit\&. This behavior can be that they disappear when they are not being used actively by the user, or they remain visible at all times\&.
+.sp
+Default:
+\fBFalse\fR
+.RE
+.PP
+\fBsession\&.screen0\&.{slit|toolbar}\&.autoRaise\fR: \fIboolean\fR
+.RS 4
+If enabled, the respective item will elevate to the AboveDock layer when entered and fall back to its regular layer when left\&. Notice that this does
+\fBnot\fR
+implicitly alter the items regular layer or the workspace padding, ie\&. if the item is already set to AboveDock this does nothing and if a mximized window completely covers the item you won\(cqt be able to enter, thus elevate it\&.
+.sp
+Default:
+\fBFalse\fR
+.RE
+.PP
+\fBsession\&.screen0\&.{slit|toolbar}\&.layer\fR: \fIlayer\fR
+.RS 4
+With these two resources, you can set the layer you want the toolbar and the slit to appear on\&. Please read the LAYER section for more information\&.
+.sp
+Slit default:
+\fBDesktop\fR
+.sp
+Toolbar default:
+\fBTop\fR
+.RE
+.PP
+\fBsession\&.screen0\&.{slit|toolbar}\&.placement\fR: \fIplacement\fR
+.RS 4
+These allow users to place the slit and toolbar where they like\&.
+.PP
+Possible options are:
+.RS 4
+\fBBottomLeft BottomCenter BottomRight LeftBottom LeftCenter LeftTop RightBottom RightCenter RightTop TopLeft TopCenter TopRight\fR
+.RE
+.sp
+Slit default:
+\fBTopCenter\fR
+.sp
+Toolbar default:
+\fBBottomRight\fR
+.RE
+.PP
+\fBsession\&.screen0\&.{slit|toolbar|tabs}\&.maxOver\fR: \fIboolean\fR
+.RS 4
+These resources control whether maximized windows
+may extend over the space occupied by the respective
+component.
+Setting a resource to False reserves space for
+that component during normal maximization.
+Other maximization settings may override this behavior.
+.sp
+Slit default:
+\fBFalse\fR
+.sp
+Toolbar default:
+\fBFalse\fR
+.sp
+Tabs default:
+\fBTrue\fR
+.RE
+.PP
+\fBsession\&.screen0\&.toolbar\&.height\fR: \fIinteger\fR
+.RS 4
+Set the height of the toolbar\&. If the value is set to 0, the style file will gain control over the toolbar height\&. It is possible to set a fixed height by changing this value to something greater than 0\&.
+.sp
+Default:
+\fB96\fR
+.RE
+.PP
+\fBsession\&.screen0\&.toolbar\&.visible\fR: \fIboolean\fR
+.RS 4
+The user can set whether they want to have a toolbar on screen at all\&. Setting to False removes the toolbar from the screen\&.
+.sp
+Default:
+\fBTrue\fR
+.RE
+.PP
+\fBsession\&.screen0\&.toolbar\&.widthPercent\fR: \fIinteger\fR
+.RS 4
+This resource controls the toolbar length.
+A value of 0 enables automatic sizing based on
+the active toolbar components.
+Positive values specify a percentage of the available
+screen length.
+This applies to both horizontal and vertical toolbars.
+See AUTOMATIC TOOLBAR LENGTH in the VALANWM DESKTOP
+section for details.
+.sp
+Default:
+\fB0\fR
+.RE
+.PP
+\fBsession\&.screen0\&.toolbar\&.tools\fR: \fItools\fR
+.RS 4
+This resource specifies the tools plugged into the toolbar\&. Read the TOOLBAR section in this manual for a description of each of these\&. They may be specified in any order, delimited by the
+\fB,\fR
+character\&. They will appear in the order given\&.
+.PP
+Possible tools:
+.RS 4
+\fBclock iconbar nextwindow prevwindow
+nextworkspace prevworkspace systemtray
+workspacename button\&.<name>\fR
+.sp
+\fBvalansigil valandate valannetwork
+valanaudio valanclock\fR
+.RE
+.PP
+Default:
+.RS 4
+\fBvalansigil, valandate, valannetwork,
+valanaudio, valanclock\fR
+.RE
+.RE
+.PP
+\fBsession\&.screen0\&.{slit|toolbar}\&.onhead\fR: \fIinteger\fR
+.RS 4
+For those that use xinerama, users can set this value to the number of the head where they would like to see the slit and toolbar, starting from 1\&. Setting this to 0 will ignore xinerama information\&.
+.sp
+Default:
+\fB0\fR
+for both slit and toolbar
+.RE
+.PP
+\fBsession\&.screen0\&.iconbar\&.mode\fR: \fIpattern\fR
+.RS 4
+This determines which windows will be displayed in the iconbar\&. Any window pattern is acceptable\&. See the section
+\fBCLIENT PATTERNS\fR
+in either
+\fBvalanwm\-keys(5)\fR
+or
+\fBvalanwm\-apps(5)\fR
+for details\&.
+.sp
+Default:
+\fB{static groups} (minimized=yes)\fR
+.RE
+.PP
+\fBsession\&.screen0\&.iconbar\&.usePixmap\fR: \fIboolean\fR
+.RS 4
+This is also set in the Iconbar Mode menu\&. When set to True, this will show the native icon of applications\&.
+.sp
+Default:
+\fBTrue\fR
+.RE
+.PP
+\fBsession\&.screen0\&.iconbar\&.iconTextPadding\fR: \fIinteger\fR
+.RS 4
+This specifies the space between the window title and the edge of the button\&.
+.sp
+Default:
+\fB10\fR
+.RE
+.PP
+\fBsession\&.screen0\&.iconbar\&.alignment\fR: \fIposition\fR
+.RS 4
+This value should be changed in the Iconbar Mode menu\&.
+.RE
+.PP
+Available options:
+.RS 4
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBLeft\fR: Fixed width, aligned left
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBRelative\fR: Width varies to fill the iconbar
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+\fBRight\fR: Fixed width, aligned right
+.RE
+.RE
+.sp
+Default: \fBRight\fR
+.PP
+\fBsession\&.screen0\&.iconbar\&.iconifiedPattern\fR: \fIstring\fR
+.RS 4
+Allows to decorate the title of iconified (minimized) windows\&. The title is represented by "%t"\&.
+.sp
+Default:
+\fB( %t )\fR
+.RE
+.PP
+\fBsession\&.screen0\&.iconbar\&.iconWidth\fR: \fIinteger\fR
+.RS 4
+Used to specify the iconbar button width for Left/Right alignment\&.
+.sp
+Default:
+\fB128\fR
+.RE
+.PP
+\fBsession\&.screen0\&.strftimeFormat\fR: \fIdate\fR
+.RS 4
+This adjusts the way the current time is displayed in the toolbar\&. The
+\fBstrftime(3)\fR
+format is used\&.
+.sp
+Default:
+\fB%d %b, %a %02k:%M:%S\fR
+.RE
+.PP
+\fBsession\&.screen0\&.tabs\&.intitlebar\fR: \fIboolean\fR
+.RS 4
+This specifies whether tabs should be embedded in the titlebar or placed outside the window\&.
+.sp
+Default:
+\fBFalse\fR
+.RE
+.PP
+\fBsession\&.screen0\&.tab\&.placement\fR: \fIplacement\fR
+.RS 4
+This specifies where external tabs will appear on the window\&. It has the same possible values as
+\fBsession\&.screen0\&.{slit|toolbar}\&.placement\fR\&.
+.sp
+Default:
+\fBTopLeft\fR
+.RE
+.PP
+\fBsession\&.screen0\&.tab\&.width\fR: \fIinteger\fR
+.RS 4
+This specifies the width of external tabs in pixels\&.
+.sp
+Default:
+\fB160\fR
+.RE
+.PP
+\fBsession\&.screen0\&.focusModel\fR: \fBClickToFocus|MouseFocus|StrictMouseFocus\fR
+.RS 4
+This controls how windows gain focus via the mouse\&. With \(oqClickToFocus\(cq, the user must click on the window\&. With \(oqMouseFocus\(cq, windows gain focus whenever the mouse moves over them, but only when the mouse is moving\&. With \(oqStrictMouseFocus\(cq, windows gain focus whenever the mouse enters any exposed area, even if this is due to layer changes, window movement, changing desktops, closing windows, etc\&.
+.sp
+Default:
+\fBMouseFocus\fR
+.RE
+.PP
+\fBsession\&.screen0\&.autoRaise\fR: \fIboolean\fR
+.RS 4
+When True, this setting automatically raises any window that gains focus\&.
+.sp
+Default:
+\fBTrue\fR
+.RE
+.PP
+\fBsession\&.autoRaiseDelay\fR: \fIinteger\fR
+.RS 4
+Adjusts the delay (in milli\-sec) before focused windows will raise when using the Autoraise option\&.
+.sp
+Default:
+\fB250\fR
+.RE
+.PP
+\fBsession\&.screen0\&.clickRaises\fR: \fIboolean\fR
+.RS 4
+This setting allows a user to click anywhere on a window to bring it on top of other windows\&. Otherwise, only the titlebar will work\&.
+.sp
+Default:
+\fBFalse\fR
+.RE
+.PP
+\fBsession\&.screen0\&.workspacewarping\fR: \fIboolean\fR
+.RS 4
+This setting enables a user to change workspaces by dragging a window across the edge of the screen\&.
+.sp
+Default:
+\fBFalse\fR
+.RE
+.PP
+\fBsession\&.screen0\&.showwindowposition\fR: \fIboolean\fR
+.RS 4
+Setting this resource to True shows the user, in a little window, the exact position of the application window while the user is dragging it\&. Allows a precise placement of windows on a screen\&.
+.sp
+Default:
+\fBFalse\fR
+.RE
+.PP
+\fBsession\&.screen0\&.defaultDeco\fR: \fIstring\fR
+.RS 4
+This specifies the default window decorations, according to the same options available to the
+\fB[Deco]\fR
+option in the \(oqapps\(cq file, described in
+\fBvalanwm\-apps(5)\fR\&.
+.sp
+Default:
+\fBNORMAL\fR
+.RE
+.PP
+\fBsession\&.screen0\&.menuDelay\fR: \fIinteger\fR
+.RS 4
+This sets the delay in milliseconds for submenus to open when you hover over them or to close when you hover over another item\&.
+.sp
+Default:
+\fB200\fR
+.RE
+.PP
+\fBsession\&.screen0\&.focusNewWindows\fR: \fIboolean\fR
+.RS 4
+This sets whether or not new windows will become focused automatically\&.
+.sp
+Default:
+\fBTrue\fR
+.RE
+.PP
+\fBsession\&.screen0\&.workspaceNames\fR: \fInames\fR
+.RS 4
+Here is where the user can name their workspaces, in a comma\-delimited list\&. However it is recommended to use the tool available in the Workspace Menu to set these\&.
+.sp
+Default:
+\fBSkrivbord 1, Skrivbord 2, Skrivbord 3, Skrivbord 4\fR
+.RE
+.PP
+\fBsession\&.screen0\&.edgeSnapThreshold\fR: \fIinteger\fR
+.RS 4
+When moving a window across your screen, valanwm is able to have it \(oqsnap\(cq to the edges of the screen and other windows for easy placement\&. This variable tells valanwm the distance (in pixels) at which the window will jump to the edge\&.
+.sp
+Default:
+\fB10\fR
+.RE
+.PP
+\fBsession\&.screen0\&.edgeResizeSnapThreshold\fR: \fIinteger\fR
+.RS 4
+When resizing a window by grabbing a corner, valanwm is able to have it \(oqsnap\(cq to the edges of the screen and other windows for easy placement\&. This variable tells valanwm the distance (in pixels) at which the window will jump to the edge\&.
+.sp
+Default:
+\fB0\fR
+.RE
+.PP
+\fBsession\&.screen0\&.windowPlacement\fR: \fIstrategy\fR
+.RS 4
+This resource specifies where to place new windows when not otherwise specified (by the program or the \(oqapps\(cq file, for example)\&.
+.PP
+Available strategies:
+.RS 4
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+RowSmartPlacement: tries to place windows in rows without overlapping
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+ColSmartPlacement: tries to place windows in columns without overlapping
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+CascadePlacement: places windows below the titlebar of the previous one
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+UnderMousePlacement: places new windows underneath the mouse
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+RowMinOverlapPlacement: place windows in rows with minimal overlapping
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+ColMinOverlapPlacement: place windows in columns with minimal overlapping
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+AutotabPlacement: tabs the window to the currently focused one
+.RE
+.RE
+.sp
+Default:
+\fBRowMinOverlapPlacement\fR
+.RE
+.PP
+\fBsession\&.screen0\&.rowPlacementDirection\fR: \fBLeftToRight\fR|\fBRightToLeft\fR
+.RS 4
+These settings control the direction in which windows are tiled using the RowSmartPlacement and ColSmartPlacement strategies described above\&.
+.sp
+Default:
+\fBLeftToRight\fR
+.RE
+.PP
+\fBsession\&.screen0\&.colPlacementDirection\fR: \fBTopToBottom\fR|\fBBottomToTop\fR
+.RS 4
+These settings control the direction in which windows are tiled using the RowSmartPlacement and ColSmartPlacement strategies described above\&.
+.sp
+Default:
+\fBTopToBottom\fR
+.RE
+.PP
+\fBsession\&.screen0\&.fullMaximization\fR: \fIboolean\fR
+.RS 4
+If this setting is enabled, windows will maximize over the toolbar, slit, and any other window that creates a strut, no matter what their individual settings are\&.
+.sp
+Default:
+\fBFalse\fR
+.RE
+.PP
+\fBsession\&.screen0\&.opaqueMove\fR: \fIboolean\fR
+.RS 4
+When enabled, window contents remain visible
+while moving the window.
+This may increase rendering overhead on slower systems.
+When disabled, only the window outline is displayed.
+.sp
+Default:
+\fBTrue\fR
+.RE
+.PP
+\fBsession\&.screen0\&.opaqueResize\fR: \fIboolean\fR
+.RS 4
+When enabled, window contents are updated
+during resizing.
+This may increase rendering overhead on slower systems.
+When disabled, only the window outline is displayed.
+.sp
+Default:
+\fBFalse\fR
+.RE
+.PP
+\fBsession\&.screen0\&.opaqueResizeDelay\fR: \fIinteger\fR
+.RS 4
+When resizing a window in opaque mode, this controls the resize clock pulse in ms\&. Low values resize "smoother" but slow clients (browser etc\&. which are expensive to resize) can put too much stress on the system (stalling everything) High values will cause notable latency (delay before the size is aligned to the mouse position)
+.sp
+Default:
+\fB50\fR
+.RE
+.PP
+\fBsession\&.screen0\&.workspaces\fR: \fIinteger\fR
+.RS 4
+Specifies the number of available workspaces.
+.sp
+Default:
+\fB4\fR
+.RE
+.PP
+\fBsession\&.screen0\&.struts\fR: \fIinteger\fR, \fIinteger\fR, \fIinteger\fR, \fIinteger\fR
+.RS 4
+Shrink the workspace by left, right, top, bottom pixels (positive integers) This allows you to add some padding to the workspace eg\&. to keep a fraction of the desktop visible against maximized windows\&. session\&.screen0\&.struts\&.<n> allows to control this for individual heads (<n> starts counting at 1)
+.sp
+Default:
+\fB0,0,0,0\fR
+.RE
+.PP
+\fBsession\&.screen0\&.toolbar\&.button\&.<name>\&.label\fR: \fIstring\fR
+.RS 4
+The label text for the toolbar button tool "button\&.<name>"
+.sp
+Default:
+\fBblank\fR
+.RE
+.PP
+\fBsession\&.screen0\&.toolbar\&.button\&.<name>\&.commands\fR:
+\fIstring\fR
+.RS 4
+A colon-separated list of commands corresponding to
+mouse buttons 1 through 5.
+Commands are assigned sequentially to mouse buttons
+1 through 5.
+Leading and trailing whitespace is removed from each
+command before parsing.
+Empty fields between consecutive colons are skipped
+and do not reserve a mouse button position.
+Commands beyond the fifth position are ignored.
+See
+.BR valanwm-keys (5)
+for available commands.
+.sp
+Default:
+\fBblank\fR
+.RE
+.PP
+\fBsession\&.cacheLife\fR: \fIminutes\fR
+.RS 4
+This tells valanwm how long unused pixmaps may stay in the X server\(cqs memory\&.
+.sp
+Default:
+\fB5\fR
+.RE
+.PP
+\fBsession\&.cacheMax\fR: \fIKbSize\fR
+.RS 4
+This tells valanwm how much memory it may use to store cached pixmaps on the X server\&. If your machine runs short of memory, you may lower this value\&.
+.sp
+Default:
+\fB200\fR
+.RE
+.PP
+\fBsession\&.colorsPerChannel\fR: \fIinteger\fR
+.RS 4
+This tells valanwm how many colors to take from the X server on pseudo\-color displays\&. A channel would be red, green, or blue\&. valanwm will allocate this variable ^ 3 and make them always available\&. Value must be between 2\-6\&. When you run valanwm on an 8bpp display, you must set this resource to 4\&.
+.sp
+Default:
+\fB4\fR
+.RE
+.PP
+\fBsession\&.doubleClickInterval\fR: \fIinteger\fR
+.RS 4
+Adjust the delay in milliseconds between mouse clicks for valanwm to consider a double click\&.
+.sp
+Default:
+\fB250\fR
+.RE
+.PP
+\fBsession\&.forcePseudoTransparency\fR: \fIboolean\fR
+.RS 4
+If a compositing manager is running, this setting will force the menu, windows, toolbar, and slit to use pseudo\-transparency instead of true transparency\&. Without a compositor valanwm uses pseudo\-transparency anyway\&.
+.sp
+Default:
+\fBTrue\fR
+.RE
+.PP
+\fBsession\&.ignoreBorder\fR: \fIboolean\fR
+.RS 4
+This configures the ability to move windows by dragging the border\&.
+.sp
+Default:
+\fBFalse\fR
+.RE
+.PP
+\fBsession\&.tabPadding\fR: \fIinteger\fR
+.RS 4
+This specifies the spacing between tabs\&.
+.sp
+Default:
+\fB0\fR
+.RE
+.PP
+\fBsession\&.tabsAttachArea\fR: \fBWindow|Titlebar\fR
+.RS 4
+With this set to \(oqWindow\(cq, windows may be grouped by dragging one tab with the middle mouse button and dropping it anywhere on another window\&. With \(oqTitlebar\(cq, the user must drop the tab on the target window\(cqs titlebar\&.
+.sp
+Default:
+\fBWindow\fR
+.RE
+.PP
+\fBsession\&.screen0\&.titlebar\&.{left|right}\fR: \fIbuttons\fR
+.RS 4
+The buttons or icons to place in the titlebar of decorated windows\&. You may specify any number, space\-delimited\&.
+.PP
+The available options are:
+.RS 4
+\fBClose Maximize MenuIcon Minimize Shade Stick LHalf RHalf\fR
+.RE
+.sp
+Default left:
+\fBClose Stick\fR
+.sp
+Default right:
+\fBMinimize Maximize\fR
+.sp
+\fILHalf\fR
+and
+\fIRHalf\fR
+are buttons to quickly place a window into the left and right half of the current monitor\&.
+.RE
+.PP
+\fBsession\&.screen0\&.systray\&.pin{Left|Right}\fR: \fIclasses\fR
+.RS 4
+Sort the system tray icons according to order specified in
+\fIclasses\fR, which is a comma\-separated list of CLASSCLASS properties of the X clients (The second field of WM_CLASS from the output of the
+\fBxprop(1)\fR
+utility)\&.
+.sp
+Consider a system tray "A C B D E F"\&. With pinRight set to "A, B" and pinLeft set to "E, F" it will look like "E F [C D] A B" while the icons in [] are unordered as usual\&.
+.RE
+.sp
+All of the \fIlocation\fR resources following require a pathname to their specific files\&. This is where you can specify different files\&. Most of the defaults will be located in the user\(cqs \fB~/\&.valanwm\fR directory\&.
+.PP
+\fBsession\&.appsFile\fR: \fIlocation\fR
+.RS 4
+Location of persistent application settings, or the \(oqapps\(cq file\&. See the
+\fBRemember\&...\fR
+item in the
+\fBWindow Menu\fR
+section above or
+\fBvalanwm\-apps(5)\fR
+for details\&.
+.RE
+.PP
+\fBsession\&.groupFile\fR: \fIlocation\fR
+.RS 4
+Deprecated, auto\-grouping is now done in the \(oqapps\(cq file, see
+\fBvalanwm\-apps(5)\fR
+for details\&.
+.RE
+.PP
+\fBsession\&.keyFile\fR: \fIlocation\fR
+.RS 4
+Location of the keyboard mapping settings, or the \(oqkeys\(cq file\&. See
+\fBvalanwm\-keys(5)\fR
+for details\&.
+.RE
+.PP
+\fBsession\&.menuFile\fR: \fIlocation\fR
+.RS 4
+Location of the Root Menu file\&. See
+\fBvalanwm\-menu(5)\fR
+for details\&.
+.RE
+.PP
+\fBsession\&.slitlistFile\fR: \fIlocation\fR
+.RS 4
+Location of the file used to remember slit client ordering\&. See
+\fBSLIT\fR
+above for details\&.
+.RE
+.PP
+\fBsession\&.styleFile\fR: \fIlocation\fR
+.RS 4
+Location of the currently selected style\&. See
+\fBvalanwm\-style(5)\fR
+for details\&.
+.RE
+.PP
+\fBsession\&.styleOverlay\fR: \fIlocation\fR
+.RS 4
+Location of the style overlay file\&. See
+\fBvalanwm\-style(5)\fR
+for details\&.
+.RE
+.PP
+\fBsession\&.screen0\&.windowMenu\fR: \fIlocation\fR
+.RS 4
+This optionally specifies the location of a user\-defined window menu\&. If left blank, it will use
+\fB~/\&.valanwm/windowmenu\fR\&.
+.sp
+Default:
+\fB~/\&.valanwm/windowmenu\fR
+.RE
+.PP
+\fBsession\&.menuSearch\fR: \fBnowhere\fR|\fBitemstart\fR|\fBsomewhere\fR
+.RS 4
+This setting controls the way the menu search feature works\&.
+.RE
+.PP
+Available options:
+.RS 4
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+nowhere: disables the menu search
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+itemstart: typed text matches at the start of a menu items
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+somewhere: typed text matches somewhere in a menu item
+.RE
+.RE
+.sp
+Default: \fBitemstart\fR
+.PP
+.B session.screen0.maxIgnoreIncrement:
+.I boolean
+.RS 4
+When enabled, maximization may ignore application
+window resize increments.
+When disabled, these increments are respected.
+.sp
+Default:
+.B False
+.RE
+.PP
+.B session.screen0.maxDisableMove:
+.I boolean
+.RS 4
+When enabled, moving maximized or fullscreen
+windows is restricted.
+.sp
+Default:
+.B False
+.RE
+.PP
+.B session.screen0.maxDisableResize:
+.I boolean
+.RS 4
+When enabled, resizing maximized or fullscreen
+windows is restricted.
+.sp
+Default:
+.B False
+.RE
+.PP
+.B session.screen0.workspacewarpinghorizontal:
+.I boolean
+.RS 4
+Enables horizontal workspace warping.
+The main workspacewarping resource must also be enabled.
+.sp
+Default:
+.B True
+.RE
+.PP
+.B session.screen0.workspacewarpingvertical:
+.I boolean
+.RS 4
+Enables vertical workspace warping.
+The main workspacewarping resource must also be enabled.
+.sp
+Default:
+.B True
+.RE
+.PP
+.B session.screen0.workspacewarpinghorizontaloffset:
+.I integer
+.RS 4
+Specifies the number of workspace positions to
+advance when crossing the right screen edge or to
+move backwards when crossing the left edge.
+Workspace numbering wraps around.
+.sp
+Default:
+.B 1
+.RE
+.PP
+.B session.screen0.workspacewarpingverticaloffset:
+.I integer
+.RS 4
+Specifies the number of workspace positions to
+advance when crossing the bottom screen edge or to
+move backwards when crossing the top edge.
+Workspace numbering wraps around.
+.sp
+Default:
+.B 1
+.RE
+.PP
+.B session.screen0.allowRemoteActions:
+.I boolean
+.RS 4
+Controls whether ValanWM accepts remote actions
+through its X11 command property.
+Enable this option only when remote command
+execution is required.
+.sp
+Default:
+.B False
+.RE
+.PP
+.B session.screen0.focusSameHead:
+.I boolean
+.RS 4
+Restricts the search for the previously focused
+window on a workspace to the current monitor
+when Xinerama support is available.
+This restriction is relaxed while moving a window.
+.sp
+Default:
+.B True
+.RE
+.PP
+.B session.screen0.noFocusWhileTypingDelay:
+.I integer
+.RS 4
+Specifies the interval in milliseconds during which
+a window is considered to be receiving keyboard input.
+During this interval, focus requests from clients
+belonging to a different transient window hierarchy
+are denied.
+Modifier keys do not restart this interval.
+Pressing Return or keypad Enter clears it.
+A value of 0 disables the typing interval.
+.sp
+Default:
+.B 0
+.RE
+.PP
+.B session.configVersion:
+.I integer
+.RS 4
+Internal configuration format version.
+During startup, older configuration formats may
+be migrated using
+.BR valanwm-update_configs (1).
+This resource should normally not be modified manually.
+.sp
+Distributed value:
+.B 13
+.RE
+.PP
+.B session.screen0.tabFocusModel:
+.I string
+.RS 4
+Controls how individual tabs within a window group
+receive focus.
+With SloppyTabFocus, moving the pointer over a tab
+can activate the corresponding window.
+With ClickToTabFocus, the tab must be clicked.
+.sp
+Default:
+.B SloppyTabFocus
+.RE
+.PP
+.B session.screen0.tooltipDelay:
+.I integer
+.RS 4
+Specifies the tooltip display delay in milliseconds.
+Negative values disable tooltips.
+.sp
+Default:
+.B 500
+.RE
+.PP
+.B session.screen0.tabs.usePixmap:
+.I boolean
+.RS 4
+Controls whether application icons are displayed
+in window tabs.
+.sp
+Default:
+.B False
+.RE
+.PP
+.B session.screen0.clientMenu.usePixmap:
+.I boolean
+.RS 4
+Controls whether application icons are displayed
+in client menus.
+.sp
+Default:
+.B True
+.RE
+.PP
+.B session.screen0.slit.acceptKdeDockapps:
+.I boolean
+.RS 4
+Controls whether KDE dock applications are accepted
+by the slit.
+.sp
+Default:
+.B True
+.RE
+.PP
+.B session.screen0.{slit|toolbar|menu}.alpha:
+.I integer
+.RS 4
+Controls the opacity of the slit, toolbar and menus.
+Values range from 0 to 255, where 0 is fully
+transparent and 255 is fully opaque.
+.sp
+Default:
+.B 255
+for all three components.
+.RE
+.SH "ENVIRONMENT"
+.PP
+\fBHOME\fR
+.RS 4
+valanwm uses
+\fB$HOME\fR
+to find the \&.valanwm/init file and to resolve style file and \-directory names\&.
+.RE
+.PP
+\fBDISPLAY\fR
+.RS 4
+When no other display was given on the command line, valanwm will start on the display specified by this variable\&.
+.RE
+.sp
+valanwm can also take advantage of other environment variables if they are set before valanwm is started\&. For example, if $TERM is set, then it will be available whenever valanwm uses the shell, such as the \(oqkeys\(cq file \fBExecCommand\fR or the root menu\(cqs \fB[exec]\fR tag\&. See \fBvalanwm\-keys(5)\fR and \fBvalanwm\-menu(5)\fR for details\&.
+.sp
+The \(oqkeys\(cq file also provides two commands that can alter the current environment of valanwm: \fBSetEnv\fR and \fBExport\fR\&. Any changes made by these commands will also affect the environment as seen by valanwm and all child processes started after that point\&. See \fBvalanwm\-keys(5)\fR for details\&.
+.sp
+For more information about environment variables in general, see your shell\(cqs manual\&.
+.PP
+.B FLUXBOX_TERMINAL
+.RS 4
+Specifies the terminal command used by the default
+menu and keyboard bindings.
+An existing value is preserved during startup.
+If this variable is not set, ValanWM uses the
+following selection order:
+.IP 1. 4
+The TERMINAL environment variable, if nonempty.
+.IP 2. 4
+x-terminal-emulator, if available in PATH.
+.IP 3. 4
+xterm with the default ValanWM colors and font.
+.RE
+.PP
+.B FLUXBOX_RUN
+.RS 4
+Specifies the application launcher used by the
+default menu and keyboard bindings.
+An existing value is preserved during startup.
+Otherwise, ValanWM prefers an executable valanrun
+located alongside its own executable.
+If no such executable is found, the configured
+program name is used.
+See
+.BR valanrun (1).
+.RE
+.PP
+.B TERMINAL
+.RS 4
+Specifies the preferred terminal command when
+FLUXBOX_TERMINAL is not already set.
+ValanWM does not modify this variable.
+.RE
+.PP
+The FLUXBOX_TERMINAL and FLUXBOX_RUN variable names
+are retained for compatibility with existing
+configurations.
+.SH "SIGNALS"
+.sp
+valanwm responds to the following signals:
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+SIGUSR1 restarts valanwm\&.
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+SIGUSR2 Forces reloading of configuration\&.
+.RE
+.SH "AUTHORS"
+.sp
+fluxbox is written and maintained by Henrik Kinnunen <fluxgen at fluxbox org>, Simon Bowden <rathnor at fluxbox org>, Mathias Gumz <akira at fluxbox org>, and Mark Tiefenbruck <mark at fluxbox org>, with contributions and patches merged from many individuals around the world\&.
+.sp
+Blackbox was written and maintained by Brad Hughes <blackbox at alug org> and Jeff Raven <jraven at psu edu>\&.
+.sp
+This manpage is the combined work of:
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+Jim Ramsay <i\&.am at jimramsay com> (>fluxbox\-1\&.0\&.0)
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+Curt Micol <asenchi at asenchi com> (>fluxbox\-0\&.9\&.11)
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+Tobias Klausmann <klausman at users sourceforge net> (\(lafluxbox\-0\&.9\&.11)
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+Grubert <grubert at users sourceforge net> (fluxbox)
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+Matthew Hawkins <matt at mh dropbear id au> (blackbox)
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+Wilbert Berendsen <wbsoft at xs4all nl> (blackbox)
+.RE
+.sp
+.RS 4
+.ie n \{\
+\h'-04'\(bu\h'+03'\c
+.\}
+.el \{\
+.sp -1
+.IP \(bu 2.3
+.\}
+Numerous other languages could be available if someone jumps in\&.
+.RE
+.SH "HISTORY"
+ValanWM is derived from the Fluxbox window manager,
+which in turn originated from Blackbox.
+.PP
+ValanWM extends this foundation with integrated desktop
+components, alternative window decorations, a honeycomb
+for minimized windows, workspace indicators, an analog
+clock, a calendar, network status and audio controls.
+.PP
+ValanWM is developed by Mikael \[u00D6]hlin
+and ValanWM contributors.
+.SH "BUGS"
+ValanWM is currently under active development.
+This alpha release may contain incomplete functionality
+and compatibility issues.
+.PP
+When reporting a problem, include the ValanWM version,
+operating system, processor architecture and relevant
+configuration details.
+.PP
+Build and version information can be obtained using:
+.PP
+.nf
+    valanwm -info
+.fi
+.SH "SEE ALSO"
+.BR valanwm-apps (5),
+.BR valanwm-keys (5),
+.BR valanwm-style (5),
+.BR valanwm-menu (5),
+.BR valanwm-remote (1),
+.BR valanwm-generate_menu (1),
+.BR valanwm-update_configs (1),
+.BR valansetroot (1),
+.BR valansetbg (1),
+.BR valanrun (1),
+.BR startvalanwm (1),
+.BR X (7)
+.SH "AUTHOR"
+.PP
+\fBHenrik Kinnunen\fR <\&fluxgen@fluxbox\&.org\&>
+.RS 4
+Author.
+.RE

@@ -1,0 +1,246 @@
+
+.\" ValanSetBg manual
+.\" Original fbsetbg by Han Boetes
+.\" Previous manual by Jim Ramsay
+.\" Updated for ValanWM, December 2026
+.TH VALANSETBG 1 "December 2026" "ValanWM" "ValanWM Manual"
+.nh
+.ad l
+.SH NAME
+valansetbg \- set, remember and restore desktop backgrounds
+.SH SYNOPSIS
+.B valansetbg
+.RB [ \-u | \-U
+.IR wallpapersetter ]
+.RB [ \-fFcCtTaA ]
+.I wallpaper
+.PP
+.B valansetbg
+.RB [ \-u | \-U
+.IR wallpapersetter ]
+.RB [ \-fFcCtTaA ]
+.BR \-r | \-R
+.I directory
+.PP
+.B valansetbg
+.BR \-b | \-B
+.I valansetrootoptions
+\&...
+.PP
+.B valansetbg
+.RB [ \-l | \-h | \-i | \-p ]
+.PP
+.B valansetbg
+.B \-u
+.SH DESCRIPTION
+.B valansetbg
+is the wallpaper management utility for ValanWM.
+It automatically selects a supported external wallpaper setter
+and uses it to display an image on the X11 root window.
+.PP
+The utility remembers the last saved background and its
+display options independently for each X11 display.
+This allows backgrounds to be restored without modifying
+the ValanWM configuration or style files.
+.PP
+Solid colors, gradients and patterned backgrounds are
+supported through
+.BR valansetroot (1).
+.PP
+Temporary backgrounds can be displayed without replacing
+the saved background configuration.
+.SH OPTIONS
+.TP
+.BI \-f " wallpaper"
+Set a fullscreen wallpaper.
+This is the default display mode.
+.TP
+.BI \-c " wallpaper"
+Center the wallpaper on the screen.
+.TP
+.BI \-t " wallpaper"
+Tile the wallpaper across the screen.
+.TP
+.BI \-a " wallpaper"
+Maximize the wallpaper while preserving its aspect ratio.
+Depending on the selected wallpaper setter, the image
+may be cropped.
+If this mode is unsupported, fullscreen mode is used.
+.TP
+.BI \-u " wallpapersetter"
+Select and remember the specified wallpaper setter.
+Without an argument, forget the previously saved setter.
+.TP
+.BI \-U " wallpapersetter"
+Temporarily select the specified wallpaper setter without
+saving the setter preference.
+The wallpaper itself may still be remembered.
+.TP
+.BI \-r " directory"
+Select a random wallpaper from the specified directory.
+The directory and display mode are remembered rather
+than the selected image.
+.TP
+.BI \-b " options"
+Forward the remaining arguments to
+.BR valansetroot (1)
+and remember the background configuration.
+.TP
+.BR \-F ", " \-C ", " \-T ", " \-A
+Equivalent to their lowercase counterparts, but without
+replacing the saved wallpaper configuration.
+.TP
+.BI \-B " options"
+Set a background through
+.BR valansetroot (1)
+without replacing the saved background configuration.
+.TP
+.BI \-R " directory"
+Select a random wallpaper without replacing the saved
+background configuration.
+.TP
+.B \-l
+Restore the last saved background for the current X11 display.
+If a random wallpaper directory was saved, select another
+random wallpaper from that directory.
+This option is not an undo command.
+.TP
+.B \-i
+Display information about the selected wallpaper setter.
+.TP
+.B \-d
+Deprecated alias for
+.BR \-i .
+.TP
+.B \-p
+Display wallpaper management tips.
+.TP
+.B \-h
+Display usage information and available options.
+.SH STYLE INTEGRATION
+The
+.B \-z
+and
+.B \-Z
+options are intended for integration with ValanWM style
+management.
+They distinguish style-provided backgrounds from personal
+wallpaper preferences.
+These options are primarily intended for internal use.
+.SH HISTORY
+Saved background configurations are associated with
+the current X11 display.
+.PP
+Lowercase background options normally update the saved
+configuration.
+Their uppercase counterparts allow temporary backgrounds
+without replacing that configuration.
+.PP
+History updates use a temporary file followed by an atomic
+replacement of the history file.
+This reduces the risk of leaving an incomplete history file
+when a write operation fails.
+.SH FILES
+.TP
+.I ~/.valanwm/lastwallpaper
+Stores saved wallpaper configurations and wallpaper setter
+preferences.
+The file is maintained by
+.BR valansetbg .
+.SH ENVIRONMENT
+.TP
+.B HOME
+User home directory containing the ValanWM configuration
+and wallpaper history.
+.TP
+.B DISPLAY
+Specifies the target X11 display.
+.TP
+.B wpsetters
+A space-separated list of preferred wallpaper setters.
+A single wallpaper setter may also be specified.
+.TP
+.B PATH
+Search path used to locate external wallpaper setters
+and the
+.B valansetroot
+utility.
+.SH EXIT STATUS
+.TP
+.B 0
+Successful operation.
+.TP
+.B Nonzero
+An error occurred.
+When a background operation is delegated to
+.BR valansetroot (1),
+its failure status is propagated.
+.SH EXAMPLES
+Set and remember a fullscreen wallpaper using feh:
+.PP
+.nf
+    wpsetters=feh valansetbg wallpaper.jpg
+.fi
+.PP
+Center an image without changing the saved background:
+.PP
+.nf
+    valansetbg \-C wallpaper.jpg
+.fi
+.PP
+Select and remember a random wallpaper directory:
+.PP
+.nf
+    valansetbg \-a \-r ~/Pictures
+.fi
+.PP
+Set and remember a solid background:
+.PP
+.nf
+    valansetbg \-b \-solid '#171B20'
+.fi
+.PP
+Display a temporary vertical gradient:
+.PP
+.nf
+    valansetbg \-B \-gradient vertical \e
+        \-from '#171B20' \-to '#375CD4'
+.fi
+.PP
+Restore the last saved background:
+.PP
+.nf
+    valansetbg \-l
+.fi
+.PP
+Restore the saved background on a separate X11 display:
+.PP
+.nf
+    DISPLAY=:2 valansetbg \-l
+.fi
+.SH LIMITATIONS
+Available wallpaper display modes depend on the selected
+external wallpaper setter.
+.PP
+Random wallpaper selection does not verify that every
+candidate file is a supported image.
+.PP
+Filenames containing newline characters are not supported
+by random wallpaper selection.
+The history format cannot represent filenames containing
+vertical bars or newline characters.
+.PP
+Concurrent history updates are not serialized.
+.SH AUTHORS
+The original fbsetbg utility was written by Han Boetes
+<han at fluxbox.org>.
+.PP
+The original manual was converted to AsciiDoc by Jim Ramsay
+<i.am at jimramsay.com> for Fluxbox 1.1.2.
+.PP
+Adapted and extended for ValanWM by Mikael \[u00D6]hlin.
+.SH SEE ALSO
+.BR valanwm (1),
+.BR valansetroot (1),
+.BR feh (1),
+.BR X (7)

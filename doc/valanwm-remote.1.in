@@ -1,0 +1,62 @@
+.TH VALANWM-REMOTE 1 "December 2026" "ValanWM" "ValanWM Manual"
+.SH NAME
+valanwm-remote \- execute ValanWM commands from the command line
+.SH SYNOPSIS
+.B valanwm-remote
+.I command
+.SH DESCRIPTION
+.B valanwm-remote
+allows scripts and external applications to execute
+supported ValanWM commands through the X11 protocol.
+.PP
+The communication protocol is not standardized.
+For scripts intended to work with multiple window managers,
+consider using
+.BR wmctrl (1)
+where appropriate.
+.SH RESOURCES
+.TP
+.B session.screen0.allowRemoteActions
+Controls whether remote commands are accepted.
+The default value is false.
+To enable remote commands, set this resource to true
+in the configuration file and reload the configuration.
+.SH FILES
+.TP
+.I ~/.valanwm/init
+User configuration file.
+.SH ENVIRONMENT
+.TP
+.B DISPLAY
+Specifies the X11 display to communicate with.
+.SH SECURITY
+Remote actions are disabled by default.
+Enabling remote actions allows clients with access
+to the X11 display to submit supported commands.
+.PP
+Commands such as Exec, Execute, ExecCommand and BindKey
+are not permitted through the remote command interface.
+.PP
+Only enable this feature in a trusted X11 environment.
+Exercise particular caution when using X11 forwarding.
+.SH EXAMPLES
+Reload the ValanWM configuration:
+.PP
+.nf
+valanwm-remote Reconfigure
+.fi
+.PP
+Send a command to a ValanWM session running on display :2:
+.PP
+.nf
+DISPLAY=:2 valanwm-remote Reconfigure
+.fi
+.SH SEE ALSO
+.BR valanwm (1),
+.BR valanwm-keys (5),
+.BR wmctrl (1)
+.SH AUTHORS
+Original Fluxbox manual by Mark Tiefenbruck
+<mark@fluxbox.org>.
+.PP
+Adapted for ValanWM by the ValanWM contributors.

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=ValanWM
+Comment=Valan Window Manager with Honeycomb
+Comment[sv]=Valans fönsterhanterare med bikaka
+Exec=@bindir@/startvalanwm
+TryExec=@bindir@/startvalanwm
+DesktopNames=ValanWM
+Terminal=false
+Type=Application
+
+[X-Window Manager]
+SessionManaged=true

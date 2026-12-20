@@ -1,0 +1,5 @@
+ValanHoneycomb_styledir = $(pkgdatadir)/styles/ValanHoneycomb
+
+dist_ValanHoneycomb_style_DATA = \
+    data/styles/ValanHoneycomb/theme.cfg \
+    data/styles/ValanHoneycomb/marble.png

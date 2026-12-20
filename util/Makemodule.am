@@ -1,0 +1,57 @@
+# util/Makefile.am for ValanWM
+
+bin_SCRIPTS = \
+	util/valansetbg \
+	util/valanwm-generate_menu \
+	util/startvalanwm
+EXTRA_DIST += \
+	util/valansetbg
+PATHFILES += \
+	util/startvalanwm \
+	util/valanwm-generate_menu
+
+bin_PROGRAMS += \
+	valansetroot \
+	valanwm-remote \
+	valanwm-update_configs
+
+valansetroot_SOURCES = \
+	src/FbAtoms.cc \
+	src/FbRootWindow.cc \
+	util/fbsetroot.cc \
+	util/fbsetroot.hh
+valansetroot_LDADD = \
+	libFbTk.a \
+	$(FONTCONFIG_LIBS) \
+	$(FRIBIDI_LIBS) \
+	$(XFT_LIBS) \
+	$(XRENDER_LIBS)
+
+valansetroot_CPPFLAGS = \
+	$(AM_CPPFLAGS) \
+	-I$(fbtk_incdir) \
+	-I$(src_incdir) \
+	-I$(nls_incdir)
+
+valanwm_update_configs_SOURCES = \
+	src/defaults.cc \
+	src/Resources.cc \
+	util/fluxbox-update_configs.cc
+valanwm_update_configs_CPPFLAGS = \
+	$(AM_CPPFLAGS) \
+	-I$(fbtk_incdir) \
+	-I$(src_incdir) \
+	-I$(nls_incdir)
+valanwm_update_configs_LDADD = \
+	libFbTk.a \
+	$(FRIBIDI_LIBS)
+
+valanwm_remote_SOURCES = \
+	util/fluxbox-remote.cc
+valanwm_remote_CPPFLAGS = \
+	$(AM_CPPFLAGS) \
+	-I$(fbtk_incdir)
+
+# Regenerate utility scripts when their templates change.
+util/startvalanwm: util/startvalanwm.in
+util/valanwm-generate_menu: util/valanwm-generate_menu.in

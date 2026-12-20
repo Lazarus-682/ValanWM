@@ -1,0 +1,36 @@
+.TH VALANWM-UPDATE_CONFIGS 1 "December 2026" "ValanWM" "ValanWM Manual"
+.SH NAME
+valanwm-update_configs \- update ValanWM configuration files
+.SH SYNOPSIS
+.B valanwm-update_configs
+.RI [ options ]
+.SH DESCRIPTION
+Updates older configuration files to the configuration
+format supported by the installed version of ValanWM.
+The configuration version is stored in session.configVersion.
+.PP
+Back up your configuration before running an update.
+.SH OPTIONS
+.TP
+.BI \-rc " file"
+Use an alternative resource file.
+.TP
+.BI \-pid " pid"
+Send SIGUSR2 to the specified ValanWM process after
+a configuration update.
+.TP
+.B \-check
+Display the current and supported configuration versions
+without performing an update.
+.TP
+.BR \-h ", " \-help
+Display help and exit.
+.SH FILES
+.TP
+.I ~/.valanwm/init
+Default resource file.
+.SH SEE ALSO
+.BR valanwm (1),
+.BR startvalanwm (1)
+.SH AUTHORS
+ValanWM contributors and the Fluxbox Team.

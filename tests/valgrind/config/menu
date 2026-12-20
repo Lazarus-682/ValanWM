@@ -1,0 +1,30 @@
+[begin] (ValanWM Test)
+    [applications] (Alla program)
+    [exec] (Nova Sira) {google-chrome --user-data-dir=/tmp/valanwm-chrome-test --no-first-run --app=https://chatgpt.com/}
+    [exec] (Terminal) {xterm}
+    [exec] (Testa DISPLAY) {xterm -hold -e printenv DISPLAY}
+    [exec] (Mousepad) {mousepad --disable-server}
+
+    [separator]
+
+    [submenu] (Program)
+        [exec] (Mousepad) {mousepad --disable-server}
+
+        [submenu] (Verktyg)
+            [exec] (Terminal) {xterm}
+
+            [submenu] (System)
+                [exec] (Processer) {xterm -e top}
+                [exec] (Minne) {xterm -hold -e free -h}
+                [exec] (Diskutrymme) {xterm -hold -e df -h}
+            [end]
+
+        [end]
+    [end]
+
+    [separator]
+    [reconfig] (Reload configuration)
+    [reloadstyle] (Reload style)
+    [restart] (Restart)
+    [exit] (Exit)
+[end]

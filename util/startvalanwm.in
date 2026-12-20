@@ -1,0 +1,80 @@
+#!/bin/sh
+export XDG_CURRENT_DESKTOP=ValanWM
+export XDG_SESSION_DESKTOP=valanwm
+
+if command -v dbus-update-activation-environment >/dev/null 2>&1; then
+    dbus-update-activation-environment --systemd \
+        DISPLAY XAUTHORITY \
+        XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP
+fi
+command="$(basename "$0")"
+valandir="$HOME/.@pkgprefix@valanwm@pkgsuffix@"
+startup="$valandir/startup"
+
+while [ $# -gt 0 ]; do
+    case "$1" in
+        -c|--config)
+            if [ $# -lt 2 ]; then
+                echo "$command: error, missing argument"
+                exit 1
+            fi
+            shift
+            startup="$1"
+            ;;
+        -h|--help)
+            echo "Usage: $command [-h] [-c startupfile]"
+            exit 0
+            ;;
+    esac
+    shift
+done
+
+if [ -x "$startup" ]; then
+    exec "$startup"
+elif [ -r "$startup" ]; then
+    exec sh "$startup"
+else
+    # Only seed a new default profile. Never replace a personal overlay.
+    wallpaper="@pkgdatadir@/backgrounds/Valan_och_Rafn.png"
+    if [ "$startup" = "$valandir/startup" ] && [ ! -e "$valandir" ] &&
+       [ ! -e "$HOME/.fehbg" ] && [ -r "$wallpaper" ] &&
+       command -v feh >/dev/null 2>&1 && mkdir -m 700 "$valandir"; then
+        # RootTheme passes aspect to valansetbg, which honours saved choices.
+        ( set -C
+          printf '%s\n' '! Remove both background lines to use the theme background.' \
+              'background: aspect' "background.pixmap: $wallpaper" > "$valandir/overlay"
+        )
+    fi
+
+    mkdir -p "$valandir/backgrounds" \
+             "$valandir/styles" \
+             "$valandir/pixmaps" || exit 1
+
+    if [ ! -r "$startup" ]; then
+        cat > "$startup" << 'EOF'
+#!/bin/sh
+#
+# ValanWM startup script
+#
+
+# Optional keyboard mapping
+if [ -f "$HOME/.Xmodmap" ]; then
+    xmodmap "$HOME/.Xmodmap"
+fi
+
+# Restore wallpaper if available
+if [ -r "$HOME/.fehbg" ]; then
+    sh "$HOME/.fehbg"
+fi
+
+# Start your applications here.
+# Remember to use & for background applications.
+
+# Start ValanWM
+exec "@bindir@/@pkgprefix@valanwm@pkgsuffix@"
+EOF
+        chmod 644 "$startup"
+    fi
+
+    exec sh "$startup"
+fi

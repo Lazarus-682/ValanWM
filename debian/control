@@ -1,0 +1,20 @@
+Source: valanwm
+Section: x11
+Priority: optional
+Maintainer: Mikael Öhlin <mikaelohlin20@gmail.com>
+Build-Depends: autoconf-archive, debhelper-compat (= 13), pkgconf,
+ libfontconfig-dev, libfreetype-dev, libfribidi-dev, libglib2.0-dev,
+ libimlib2-dev, libnm-dev (>= 1.42), libpulse-dev (>= 13.0),
+ libx11-dev, libxext-dev, libxfixes-dev, libxft-dev, libxinerama-dev,
+ libxpm-dev, libxrandr-dev, libxrender-dev
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+
+Package: valanwm
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Recommends: xterm | x-terminal-emulator, feh
+Description: X11 window manager with a honeycomb and Swedish calendar
+ ValanWM is a Fluxbox-based window manager with a honeycomb for minimized
+ windows, an analog clock, and a Swedish calendar with personal notes.
+ Its application menu lists installed desktop applications by category.

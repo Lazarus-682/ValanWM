@@ -1,0 +1,676 @@
+#!/bin/sh
+#
+# Set wallpaper for ValanWM.
+#
+# Copyright (c) 2003-2004 Han Boetes <han@mijncomputer.nl>
+#
+# Permission is hereby granted, free of charge, to any person obtaining
+# a copy of this software and associated documentation files (the
+# "Software"), to deal in the Software without restriction, including
+# without limitation the rights to use, copy, modify, merge, publish,
+# distribute, sublicense, and/or sell copies of the Software, and to
+# permit persons to whom the Software is furnished to do so, subject to
+# the following conditions:
+#
+# The above copyright notice and this permission notice shall be
+# included in all copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+# EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+# MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+# IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+# CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+# TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+# SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+# Portability notes:
+# To guarantee this script works on all platforms that support ValanWM
+# please keep the following restrictions in mind:
+#
+# - don't use if ! command;, use command; if [ $? -ne 0 ];
+# - don't use [ -e file ] use [ -r file ]
+# - don't use $(), use ``
+# - don't use ~, use ${HOME}
+# - don't use id -u or $UID, use whoami
+# - don't use echo -e
+# - getopts won't work on all platforms, but the config-file can
+#   compensate for that.
+# - various software like grep/sed/perl may be not present or not
+#   the version you have. for example grep '\W' only works on gnu-grep.
+#   Keep this in mind, use bare basic defaults.
+# - Do _NOT_ suggest to use #!/bin/bash. Not everybody uses bash.
+
+# TODO purheps: xprop -root _WIN_WORKSPACE
+# _NET_CURRENT_DESKTOP
+
+# The wallpapersetter is selected in this order
+wpsetters="${wpsetters:=Esetroot wmsetbg feh hsetroot chbg display qiv xv xsri xli xsetbg}" # broken icewmbg'
+lastwallpaper="${HOME}/.valanwm/lastwallpaper"
+
+DISPLAY=${DISPLAY%.0}
+
+WHOAMI=`whoami`
+[ "$WHOAMI" = root ] && PATH=/bin:/usr/bin/:/usr/local/bin:/usr/X11R6/bin
+
+command="`basename \"$0\"`"
+
+
+# Functions
+display_usage() {
+    cat << EOF
+Usage: $command [-u/-U [wallpapersetter]] [-fFcCtTaA] /path/to/wallpaper
+       $command [-u/-U [wallpapersetter]] [-fFcCtTaA] -r/-R /path/to/directory
+       $command [-b/-B valansetrootoptions]
+       $command [-lhip]
+Use \`\`$command -h'' for a complete help message.
+
+EOF
+}
+
+display_help() {
+    display_usage
+    cat << EOF
+
+Options:
+
+    -u  Use specified wallpapersetter, use no argument to forget.
+
+    -f  Set fullscreen wallpaper (default).
+    -c  Set centered wallpaper.
+    -t  Set tiled wallpaper.
+    -a  Set maximized wallpaper, preserving aspect.
+        ( if your wallpapersetter doesn't support this
+          we fall back to -f )
+
+    -r  set random wallpaper from a directory
+
+    -b  Forward the rest of the arguments to valansetroot(1).
+        This can be used to set solid, pattern, or gradient backgrounds.
+
+    -F,-C,-T,-A,-B,-R same as lowercase, but without
+        replacing the saved background.
+
+    -U  Temporarily select a wallpapersetter without
+        saving the setter preference.
+        The wallpaper itself may still be remembered.
+
+    -h  Display this help.
+
+    -l  Restore the last saved wallpaper for the current
+        X11 display. If a random directory was saved,
+        select another random wallpaper from that directory.
+        This is not an undo command.
+
+    -i  Information about selected wallpaper command.
+    -d  (deprecated, use -i) Debug info.
+    -p  Tips.
+
+
+Files:
+
+    ~/.valanwm/lastwallpaper     In this file the wallpaper you set
+                                 will be stored, for the -l option:
+Environment variables:
+    wpsetters   Wallpapersetters to use.
+                example:
+                  wpsetters=feh valansetbg wallpaper.jpg
+
+    DISPLAY     The display you want to set the wallpaper on.
+                example:
+                  DISPLAY=:0.0 valansetbg -l
+
+EOF
+}
+
+display_tips() {
+    cat << EOF
+Common tips to use with $command:
+
+1) To replace all occurrences of bsetbg with $command in a file use this
+   command:
+
+   perl -pi -e 's,([^f]|^)bsetbg,$command,' filename
+
+2) If you want to set the wallpaper and you want $command to
+   remember the previous wallpaper put this in your ~/.valanwm/overlay
+
+   background: none
+
+3) Use $command -i to find out what wallpapersetter $command will be
+   used and what $command thinks about it.
+
+EOF
+}
+
+# some shell's hash returns 0 always
+if hash this_program_does_not_exist-no_really-aA1zZ9 > /dev/null 2>&1; then
+    # can't rely on return value
+    # ash / ksh
+    find_it() {
+        which "$1" > /dev/null 2>&1
+    }
+else
+    # can rely on return value
+    # bash / dash / zsh / sh on Solaris
+    find_it() {
+        [ -n "$1" ] && hash "$1" 2> /dev/null
+    }
+fi
+
+message() {
+
+    # This Terminal detection method is inaccurate. Looking for a
+    # replacement.
+
+    # echo if we have terminal output, otherwise pop up a window
+    # if [ -t 1 ]; then
+    #     echo "$command: $@"
+    # else
+    extra_args="-default okay"
+        if find_it gxmessage; then
+            gxmessage $extra_args -center "$command: $*" &
+        else
+            xmessage $extra_args -center "$command: $*" &
+        fi
+    # fi
+}
+
+remembercommand() {
+    # The history file is '|'-separated.
+    case "$wallpaper" in
+        *'|'*|*"
+"*) return 0 ;;
+    esac
+
+    historytmp=$(mktemp "${lastwallpaper}.XXXXXX") || return 1
+
+    if [ -f "$lastwallpaper" ]; then
+        awk -F '|' -v display="$DISPLAY" '
+            NF != 4 ||
+            ($4 != display && $4 != display ".0")
+        ' "$lastwallpaper" > "$historytmp" || {
+            rm -f "$historytmp"
+            return 1
+        }
+    fi
+
+    if [ "$option" = valansetroot ]; then
+        printf '%s|%s|%s|%s\n' \
+            "$option" "$wallpaper" "$style" "$DISPLAY"
+    else
+        case "$wallpaper" in
+            /*) historypath="$wallpaper" ;;
+            *)  historypath="$PWD/$wallpaper" ;;
+        esac
+
+        printf '%s %s|%s|%s|%s\n' \
+            "$option" "$option2" "$historypath" "$style" "$DISPLAY"
+    fi >> "$historytmp" || {
+        rm -f "$historytmp"
+        return 1
+    }
+
+    mv -f "$historytmp" "$lastwallpaper" || {
+        rm -f "$historytmp"
+        return 1
+    }
+}
+
+remembersetter() {
+    historytmp=$(mktemp "${lastwallpaper}.XXXXXX") || return 1
+
+    if [ -f "$lastwallpaper" ]; then
+        awk '!/^wpsetters /' "$lastwallpaper" > "$historytmp" || {
+            rm -f "$historytmp"
+            return 1
+        }
+    fi
+
+    if [ -n "$1" ]; then
+        printf 'wpsetters %s\n' "$1" >> "$historytmp" || {
+            rm -f "$historytmp"
+            return 1
+        }
+    fi
+
+    mv -f "$historytmp" "$lastwallpaper" || {
+        rm -f "$historytmp"
+        return 1
+    }
+}
+
+# only these may come back from the history file as option/option2
+valid_option() {
+    case $1 in
+        ''|'$aspect'|'$full'|'$center'|'$tile'|valansetroot|random) return 0 ;;
+    esac
+    return 1
+}
+
+readhistory() {
+    option=''
+    option2=''
+    style=''
+    wallpaper=''
+
+    [ -r "$lastwallpaper" ] || return 1
+
+    historyentry=$(awk -F '|' -v display="$DISPLAY" '
+        NF == 4 && $2 != "" {
+            if ($4 == display)
+                exact = $0
+            else if ($4 == display ".0")
+                fallback = $0
+        }
+        END {
+            if (exact != "")
+                print exact
+            else if (fallback != "")
+                print fallback
+        }
+    ' "$lastwallpaper") || return 1
+
+    [ -n "$historyentry" ] || return 1
+
+    IFS='|' read -r historyoptions wallpaper style _ << EOF
+$historyentry
+EOF
+
+    case "$historyoptions" in
+        *' '*)
+            option=${historyoptions%% *}
+            option2=${historyoptions#* } ;;
+        *)
+            option=$historyoptions
+            option2='' ;;
+    esac
+
+    if ! valid_option "$option" || ! valid_option "$option2"; then
+        option='' option2='' style='' wallpaper=''
+        return 1
+    fi
+
+    [ -n "$wallpaper" ]
+}
+
+debugvalansetbg() {
+    echo
+    echo $debugstory
+    echo $sad_esetroot_story
+    exit 0
+}
+
+use_valansetroot() {
+    valansetroot $wallpaper
+    result=$?
+
+    if [ "$result" -ne 0 ]; then
+        message "ValanSetRoot failed with exit status $result."
+        exit "$result"
+    fi
+
+    if [ "$remember" != false ]; then
+        remembercommand || exit 1
+    fi
+
+    exit 0
+}
+
+
+if [ $# -eq 0 ]; then
+    message "no options given"
+    display_usage
+    exit 1
+fi
+
+# Create the configuration directory and history file.
+mkdir -p "$HOME/.valanwm" || exit 1
+
+if [ ! -f "$lastwallpaper" ]; then
+    (umask 077; touch "$lastwallpaper") || exit 1
+fi
+
+unset debug setterfromcommandline
+# Parse command-line options
+while [ $# -gt 0 ]; do
+    case "$1" in
+        -u)
+            if [ -z "$2" ]; then
+                remembersetter "" || exit 1
+                message "Wallpaper setter removed from history."
+                exit 0
+            elif find_it "$2"; then
+                remembersetter "$2" || exit 1
+                WPSETTER=$2
+                setterfromcommandline=true
+            else
+                message "Couldn't find '$2' for wallpapersetter"
+                display_usage
+                exit 1
+            fi
+            shift 2 ;;
+        -U)
+            if [ -n "$2" ] && find_it "$2"; then
+                WPSETTER=$2
+                setterfromcommandline=true
+            else
+                message "Couldn't find '$2' for wallpapersetter"
+                display_usage
+                exit 1
+            fi
+            shift 2 ;;
+        -d|-i) debug=true
+            break ;;
+        -a) option='$aspect'
+            shift ;;
+        -f) option='$full'
+            shift ;;
+        -c) option='$center'
+            shift ;;
+        -t) option='$tile'
+            shift ;;
+        -A) option='$aspect'
+            remember=false
+            shift ;;
+        -F) option='$full'
+            remember=false
+            shift ;;
+        -C) option='$center'
+            remember=false
+            shift ;;
+        -T) option='$tile'
+            remember=false
+            shift ;;
+        -b) option=valansetroot
+            shift
+            wallpaper=$*
+            break ;;
+        -B) option=valansetroot
+            shift
+            wallpaper=$*
+            remember=false
+            break ;;
+        -r) option2=$option
+            option=random
+            wallpaper=$2 # in this case it's a dir
+            break ;;
+        -R) option2=$option
+            option=random
+            wallpaper=$2 # in this case it's a dir
+            remember=false
+            break ;;
+                -l)
+            if ! readhistory; then
+                message "No previous wallpaper recorded for display ${DISPLAY}"
+                exit 1
+            fi
+            remember=false
+            break ;;
+        -z)
+            if readhistory &&
+                [ "$style" != "style" ]; then
+                remember=false
+                break
+            fi
+            ignore_missing_wallpaper=true
+            style="style"
+            shift ;;
+        -Z)
+            style="style"
+            shift ;;
+        -p) display_tips ; exit 0 ;;
+        -h) display_help ; exit 0 ;;
+        --)
+            message "$command doesn't recognize -- gnu-longopts."
+            message 'Use $command -h for a help message.'
+            display_usage
+            exit 1 ;;
+        -*)
+            message "Unrecognized option '$1'"
+            display_usage
+            exit 1 ;;
+        *)
+            if [ "$option" = random ]; then
+                option='$aspect'
+            elif [ ! -r "$1" ]; then
+                message "$1 isn't an existing wallpaper or a valid option."
+                display_usage
+                exit 1
+            elif [ -z "$1" ]; then
+                message 'No wallpaper to set'
+                display_usage
+                exit 1
+            else
+                wallpaper=$1
+                break
+            fi ;;
+    esac
+done
+
+if [ "$option" = "valansetroot" ]; then
+    use_valansetroot
+fi
+
+# Find the default wallpapersetter
+if [ "$setterfromcommandline" != true ]; then
+    if [ -r "$lastwallpaper" ]; then
+        wpsetters="$(awk '/^wpsetters / {print $2}' "$lastwallpaper") $wpsetters"
+    fi
+    for wpsetter in $wpsetters; do
+        if find_it $wpsetter; then
+            if [ ! "$wpsetter" = Esetroot ]; then
+                WPSETTER=$wpsetter
+                break
+            elif ldd "$(command -v Esetroot)" | grep -q libImlib; then
+                WPSETTER=$wpsetter
+                break
+            else
+                sad_esetroot_story="I also found Esetroot, but it doesn't have support for setting wallpapers. You need to install libimlib2 and rebuild Eterm to get it working."
+            fi
+        fi
+    done
+fi
+
+standardrant=\
+"$WPSETTER doesn't set the wallpaper properly. Transparency for ValanWM and
+apps like aterm and xchat won't work right with it. Consider installing
+feh, wmsetbg (from windowmaker) or Esetroot (from Eterm) and I'll use
+them instead."
+
+standardok=\
+"$WPSETTER is a nice wallpapersetter. You won't have any problems."
+
+case $WPSETTER in
+    chbg)
+        full='-once -mode maximize'
+        tile='-once -mode tile'
+        center='-once -mode center'
+        aspect='-once -mode smart -max_grow 100 -max_size 100'
+        debugstory="chbg supports all features but it doesn't report errors. I reported this bug to the chbg developers."
+        ;;
+    xsri)
+        full='--center-x --center-y --scale-width=100 --scale-height=100'
+        tile='--tile'
+        center='--center-x --center-y --color=black'
+        aspect='--center-x --center-y --scale-width=100 --scale-height=100 --keep-aspect --color=black'
+        debugstory=$standardok
+        ;;
+    display)
+        rootsize=`xwininfo -root 2> /dev/null|sed '/-geometry/!d; s/.* \([0-9]*x[0-9]*\)+.*/\1/g'`
+        full="-window root -resize ${rootsize}!"
+        tile='-window root'
+        center='-backdrop -window root'
+        aspect="-window root -resize "${rootsize}^" -crop ${rootsize}+0+0 -gravity center -window root"
+        debugstory=$standardrant
+        ;;
+    Esetroot)
+        full='-scale'
+        tile=''
+        center='-c'
+        aspect='-fit'
+        debugstory=$standardok
+        ;;
+    wmsetbg)
+        full='-s -S'
+        tile='-t'
+        center='-b black -e'
+        aspect='-b black -a -S'
+        debugstory=$standardok
+        ;;
+    xsetbg)
+        tile='-border black'
+        center='-center -border black'
+        aspect='-fullscreen -border black'
+        full=$aspect #broken
+        debugstory="xsetbg is actually xli. The fillscreen option (-f) is broken, defaults to (-a). $standardrant"
+        ;;
+    xli)
+        tile='-onroot -quiet -border black'
+        center='-center -onroot -quiet -border black'
+        aspect='-fullscreen -onroot -quiet -border black'
+        full=$aspect #broken
+        debugstory="The fillscreen option (-f) is broken, defaults to (-a). $standardrant"
+        ;;
+    qiv)
+        full='--root_s'
+        tile='--root_t'
+        center='--root'
+        aspect='-m --root'
+        debugstory=$standardrant
+        ;;
+    xv)
+        full='-max -smooth -root -quit'
+        tile='-root -quit'
+        center='-rmode 5 -root -quit'
+        aspect='-maxpect -smooth -root -quit'
+        debugstory=$standardrant
+        ;;
+    feh)
+        full='--bg-scale'
+        tile='--bg-tile'
+        center='--bg-center'
+        aspect="--bg-fill"
+        debugstory=$standardok
+        ;;
+    hsetroot)
+        full='-fill'
+        tile='-tile'
+        center='-center'
+        aspect='-full'
+        debugstory=$standardok
+        ;;
+    icewmbg)
+        tile='-s'
+        full=$tile
+        center=$tile
+        aspect=$tile
+        debugstory="icewmbg does support transparency, but only tiling. And I noticed odd
+errormessages with aterm. Don't use it unless you have to."
+        ;;
+    '')
+        message \
+"I can't find an app to set the wallpaper with. You can install one in
+many many ways but I will give you some simple advice: install Eterm and
+you're set. Eterm provides Esetroot and thats a great wallpaper setter. I
+recommend you install the package provided by your distro."
+        exit 1
+        ;;
+esac
+
+if [ "$debug" = true ]; then
+    debugvalansetbg
+    exit 0
+fi
+
+option=${option:='$full'}
+option2=${option2:='$full'}
+
+
+if [ -z "$DISPLAY" ]; then
+    message "You are not connected to an X session\nPerhaps you should set the DISPLAY environment variable?"
+    exit 1
+fi
+
+
+# random wallpaper code
+if [ "$option" = random ]; then
+    # Lets make one thing clear...
+    wallpaperdir="$wallpaper"
+    if [ -z "$wallpaperdir" ]; then
+        message "No random wallpaper directory specified."
+        exit 1
+    fi
+    if [ -d "$wallpaperdir" ]; then
+        cd "$wallpaperdir" || exit 1
+        wallpaperdir=$(pwd -P) || exit 1
+        wallpaper="$wallpaperdir"
+
+        available_wallpapers=$(find -L . -type f ! -regex '.*/\..*')
+
+        if [ -z "$available_wallpapers" ]; then
+            message "No wallpapers found in '$wallpaperdir'."
+            exit 1
+        fi
+
+        number_of_wallpapers=$(printf '%s\n' "$available_wallpapers" | wc -l)
+        if find_it random_number; then
+            randomnumber=$(random_number)
+        elif [ -r /dev/urandom ]; then
+            randomnumber=$(od -An -N2 -tu2 /dev/urandom | tr -d '[:space:]')
+        else
+            randomnumber=$( (echo $$; date) | cksum | cut -d' ' -f1)
+        fi
+
+        case "$randomnumber" in
+            ''|*[!0-9]*)
+                message "Failed to generate a random number."
+                exit 1 ;;
+        esac
+        wallpapernumber=$((randomnumber % number_of_wallpapers + 1))
+        #remember previous wallpaper
+        if [ ! "$remember" = false ]; then
+            remembercommand
+        fi
+        remember=false
+        wallpaper=$(printf '%s\n' "$available_wallpapers" |
+            sed -n "${wallpapernumber}p")
+        option=$option2
+    else
+        message "Invalid random wallpaper directory specified: '$wallpaperdir'."
+        exit 1
+    fi
+fi
+
+
+if [ ! -r "$wallpaper" ]; then
+	if [ "$ignore_missing_wallpaper" = "true" ]; then
+		exit 0
+	fi
+    message "Can't find wallpaper $wallpaper"
+    exit 1
+fi
+
+
+case $option in
+    '')        setterargs= ;;
+    '$aspect') setterargs=$aspect ;;
+    '$full')   setterargs=$full ;;
+    '$center') setterargs=$center ;;
+    '$tile')   setterargs=$tile ;;
+    *)
+        message "Unknown wallpaper mode '$option'"
+        exit 1 ;;
+esac
+
+$WPSETTER $setterargs "$wallpaper"
+if [ "$?" != "0" ] && [ "$WPSETTER" != "display" ]; then # display is broken, all IM falsely fail for "unrecognized event type FOO"...
+    message "Something went wrong while setting the wallpaper.
+Run '$WPSETTER $setterargs $wallpaper' from an xterm to find out what."
+    exit 1
+fi
+
+
+#remember previous wallpaper
+if [ ! "$remember" = false ]; then
+    remembercommand
+fi

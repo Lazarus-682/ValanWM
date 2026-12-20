@@ -1,0 +1,202 @@
+.TH VALANRUN 1 "December 2026" "ValanWM" "ValanWM Manual"
+.SH NAME
+valanrun \- graphical command launcher for X11
+.SH SYNOPSIS
+.B valanrun
+.RI [ options ]
+.SH DESCRIPTION
+.B valanrun
+provides a lightweight graphical dialog for launching
+applications and executing shell commands.
+.PP
+Commands can be entered manually, selected from the
+command history, or completed automatically.
+.PP
+Press Enter to execute the command or Escape to
+close the dialog without executing anything.
+.PP
+ValanRun can also be used independently of ValanWM
+in other X11 desktop environments.
+.SH OPTIONS
+.TP
+.BR \-font ", " \-\-font " " \fIname\fR
+Set the text font. The default is fixed.
+.TP
+.BR \-title ", " \-\-title " " \fItitle\fR
+Set the window title. The default is Run program.
+.TP
+.BR \-text ", " \-\-text " " \fItext\fR
+Set the initial text.
+.TP
+.BR \-print ", " \-\-print
+Print the entered command to standard output
+instead of executing it.
+.TP
+.BI \-w " width"
+Set the window width in pixels.
+.TP
+.BI \-h " height"
+Set the window height in pixels.
+.TP
+.BI \-pad " size"
+Set the horizontal text padding in pixels.
+The default is zero.
+.TP
+.BR \-display ", " \-\-display " " \fIdisplay\fR
+Specify the X11 display.
+.TP
+.BR \-pos ", " \-\-pos " " \fIx\fR " " \fIy\fR
+Set the window position in pixels.
+.TP
+.BR \-nearmouse ", " \-\-nearmouse
+Position the dialog near the mouse pointer.
+.TP
+.BR \-center ", " \-\-center
+Center the dialog on the screen.
+With active Xinerama support, the screen containing
+the mouse pointer is selected when possible.
+.TP
+.BI \-fg " color"
+Set the foreground text color.
+The default is black.
+.TP
+.BI \-bg " color"
+Set the background color.
+The default is white.
+.TP
+.BI \-hf " filename"
+Specify an alternative command history file.
+.TP
+.BI \-cf " filename"
+Load completion candidates from a file instead
+of discovering executable programs through PATH.
+.TP
+.B \-autocomplete
+Enable automatic completion while typing.
+.TP
+.B \-preselect
+Select the initial text supplied with the text option.
+.TP
+.BR \-help ", " \-\-help
+Display usage information.
+.SH KEYBOARD CONTROLS
+.TP
+.B Enter
+Execute the command, or print it in print mode.
+.TP
+.B Escape
+Close the dialog without executing the command.
+.TP
+.B Up or Ctrl+P
+Select the previous command in the history.
+.TP
+.B Down or Ctrl+N
+Select the next command in the history.
+.TP
+.B Alt+Home
+Select the first command in the history.
+.TP
+.B Alt+End
+Move beyond the last history entry and clear
+the text field when history is available.
+.TP
+.B Tab
+Complete program names or file paths.
+.TP
+.B Ctrl+Tab
+Perform reverse completion using command history.
+.SH ENVIRONMENT
+.TP
+.B DISPLAY
+Default X11 display.
+.TP
+.B SHELL
+Shell used to execute commands.
+If unset, /bin/sh is used.
+.TP
+.B PATH
+Directories searched for executable programs
+during command completion.
+.TP
+.B FBRUN_AUTOCOMPLETE
+Enable automatic completion when this variable is set.
+.TP
+.B FBRUN_HISTORY_SIZE
+Control the number of commands retained in the
+history file. The default is 1024.
+.TP
+.B FLUXBOX_RUN
+Environment variable used by ValanWM to select
+the command launcher for its default menu and
+keyboard bindings.
+.SH FILES
+.TP
+.I ~/.valanwm/fbrun_history
+Default command history file.
+.SH WINDOW IDENTIFICATION
+ValanRun uses the following X11 WM_CLASS values:
+.PP
+.nf
+Instance: valanrun
+Class:    ValanRun
+.fi
+.SH VALANWM INTEGRATION
+The default ValanWM configuration opens ValanRun
+with Alt+F2 or through the Run entry in the main menu.
+.PP
+The default configuration enables automatic
+completion and uses a centered, undecorated dialog
+with a dark background.
+.SH EXAMPLES
+Open the command launcher:
+.PP
+.nf
+valanrun
+.fi
+.PP
+Enable automatic completion:
+.PP
+.nf
+valanrun \-autocomplete
+.fi
+.PP
+Open the launcher on a Xephyr display:
+.PP
+.nf
+valanrun \-display :2 \-autocomplete
+.fi
+.PP
+Open a centered dialog with a dark appearance:
+.PP
+.nf
+valanrun \-center \-w 400 \-h 30 \-pad 8 \e
+    \-font sans-10 \-fg '#d5dcd8' \e
+    \-bg '#1b211f' \-autocomplete
+.fi
+.SH COMPATIBILITY
+ValanRun is based on the original Fluxbox
+fbrun command launcher.
+.PP
+The original history filename and FBRUN environment
+variables are retained for compatibility.
+.PP
+Users upgrading from older installations should
+review their ValanWM keys and apps configuration
+files for references to fbrun and FbRun.
+.SH SEE ALSO
+.BR valanwm (1),
+.BR valanwm-keys (5),
+.BR valanwm-apps (5),
+.BR sh (1),
+.BR X (7)
+.SH AUTHORS
+Original FbRun application by Henrik Kinnunen.
+.PP
+Original manual by Bastian Kleineidam
+<calvin@debian.org>.
+.PP
+Manual adaptation by Jim Ramsay
+<i.am@jimramsay.com>.
+.PP
+Adapted and extended for ValanWM by the
+ValanWM contributors.
